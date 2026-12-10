@@ -7,8 +7,8 @@ const securityHeaders = [
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
 ];
 
-// SITE_NOINDEX=true: keep the site public but out of search (see src/lib/indexing.ts).
-if (process.env.SITE_NOINDEX === "true") {
+// HIDE_FROM_SEARCH=true: keep the site public but out of search (see src/lib/indexing.ts).
+if (process.env.HIDE_FROM_SEARCH === "true") {
   securityHeaders.push({ key: "X-Robots-Tag", value: "noindex, nofollow" });
 }
 
