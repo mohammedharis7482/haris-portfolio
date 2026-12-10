@@ -2,7 +2,7 @@
 
 Personal portfolio of Mohammed Haris, UI/UX Designer & Full-Stack Developer based in Qatar.
 
-**Live site → [haris-portfolio-liart.vercel.app](https://haris-portfolio-liart.vercel.app)**
+**Live site → [mohammedharis.vercel.app](https://mohammedharis.vercel.app)**
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/home-dark.jpg">
