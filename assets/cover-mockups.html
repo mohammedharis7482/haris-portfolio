@@ -1,0 +1,184 @@
+<!doctype html>
+<!--
+  Premium device mockups for project covers. Open with ?p=<project> at 1440x900,
+  device scale 2, and screenshot (see scripts/render-covers.mjs).
+  Projects: sports, propertyflow, nexapos, softone. Baladna has its own file.
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    width: 1440px; height: 900px; overflow: hidden; position: relative;
+    font-family: -apple-system, "SF Pro Text", "Helvetica Neue", sans-serif;
+    background: var(--bg);
+  }
+  .rings { position: absolute; left: 50%; top: 48%; transform: translate(-50%, -50%); }
+  .rings i { position: absolute; left: 50%; top: 50%; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.08); transform: translate(-50%,-50%); }
+  .floor { position: absolute; inset: auto 0 0 0; height: 320px; background: linear-gradient(to bottom, transparent, var(--floor)); }
+  .grain { position: absolute; inset: 0; opacity: .16; mix-blend-mode: overlay; pointer-events: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.9'/></svg>"); }
+  .item { position: absolute; }
+
+  /* ---------- Laptop (MacBook Pro style) ---------- */
+  .laptop { --w: 820px; width: var(--w); }
+  .lid {
+    position: relative; margin: 0 auto; width: calc(var(--w) * .86);
+    border-radius: 20px 20px 8px 8px; padding: 2px;
+    background: linear-gradient(160deg, #d8d9dc, #6e7075 40%, #bfc1c5 70%, #5d5f64);
+    box-shadow: 0 50px 80px -30px rgba(0,0,0,.55);
+  }
+  .lid-in { border-radius: 18px 18px 6px 6px; background: #0a0a0b; padding: 14px 14px 18px; position: relative; }
+  .notch { position: absolute; left: 50%; top: 0; transform: translateX(-50%); width: 92px; height: 15px; background: #0a0a0b; border-radius: 0 0 9px 9px; z-index: 3; }
+  .notch::after { content: ""; position: absolute; left: 50%; top: 4px; width: 6px; height: 6px; border-radius: 50%; transform: translateX(-50%); background: radial-gradient(circle at 35% 35%, #33405f, #0b0e18 60%); }
+  .lscreen { position: relative; border-radius: 6px; overflow: hidden; background: #fff; aspect-ratio: var(--ar); }
+  .lscreen img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+  .base {
+    position: relative; height: 18px; width: 100%; margin-top: -2px; border-radius: 3px 3px 22px 22px / 3px 3px 14px 14px;
+    background: linear-gradient(to bottom, #e9eaec 0%, #c3c5c9 35%, #8d9095 75%, #5b5e63 100%);
+    box-shadow: 0 1px 0 rgba(255,255,255,.6) inset;
+  }
+  .base::before { /* opening lip */
+    content: ""; position: absolute; left: 50%; top: 0; transform: translateX(-50%); width: 16%; height: 7px;
+    border-radius: 0 0 10px 10px; background: linear-gradient(to bottom, #8b8e93, #b9bbbf);
+  }
+  .base-shadow { position: absolute; left: 4%; right: 4%; bottom: -26px; height: 34px; border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(0,0,0,.5), transparent); filter: blur(6px); }
+
+  /* ---------- Browser window ---------- */
+  .browser { border-radius: 14px; overflow: hidden; background: #fff;
+    box-shadow: 0 40px 80px -24px rgba(0,0,0,.55), 0 0 0 1px rgba(0,0,0,.08); }
+  .bar { height: 34px; display: flex; align-items: center; gap: 7px; padding: 0 14px; background: #f1f1f3; border-bottom: 1px solid #e2e2e6; }
+  .bar i { width: 11px; height: 11px; border-radius: 50%; display: block; }
+  .bar i:nth-child(1) { background: #ff5f57; } .bar i:nth-child(2) { background: #febc2e; } .bar i:nth-child(3) { background: #28c840; }
+  .url { margin-left: 18px; flex: 1; max-width: 46%; height: 20px; border-radius: 6px; background: #fff; border: 1px solid #e3e3e8;
+    font-size: 11px; color: #6b6b72; display: flex; align-items: center; justify-content: center; gap: 5px; }
+  .bshot { aspect-ratio: var(--ar); }
+  .bshot img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+
+  /* ---------- Phone ---------- */
+  .phone { width: 300px; height: 617px; position: relative; }
+  .frame { position: absolute; inset: 0; border-radius: 54px; padding: 3px;
+    background: linear-gradient(140deg, #f4f4f5, #9a9aa0 14%, #eaeaec 30%, #707076 48%, #cfcfd3 66%, #85858b 84%, #e6e6e8);
+    box-shadow: 0 50px 80px -24px rgba(0,0,0,.55), 0 0 0 1px rgba(0,0,0,.25); }
+  .pbody { position: absolute; inset: 3px; border-radius: 51px; padding: 10px; background: #050505; box-shadow: inset 0 0 0 1.5px #2b2b2e; }
+  .pscreen { position: relative; width: 100%; height: 100%; border-radius: 42px; overflow: hidden; background: #fff; display: flex; flex-direction: column; }
+  .status { flex: 0 0 42px; display: flex; align-items: center; justify-content: space-between; padding: 8px 26px 0 32px; font-weight: 600; font-size: 14px; color: #111; }
+  .papp { flex: 1; overflow: hidden; }
+  .papp img { width: 100%; display: block; }
+  .island { position: absolute; z-index: 3; left: 50%; top: 10px; width: 92px; height: 27px; transform: translateX(-50%); border-radius: 18px; background: #000; }
+  .home-ind { position: absolute; z-index: 3; left: 50%; bottom: 7px; width: 104px; height: 5px; transform: translateX(-50%); border-radius: 3px; background: rgba(0,0,0,.8); }
+  .btn { position: absolute; width: 4px; border-radius: 2px; background: linear-gradient(90deg, #6d6d72, #e9e9eb 45%, #88888d); }
+
+  .glare { position: absolute; inset: 0; pointer-events: none; z-index: 4;
+    background: linear-gradient(118deg, rgba(255,255,255,.22) 0%, rgba(255,255,255,.05) 26%, rgba(255,255,255,0) 38%); }
+
+  /* ---------- Floating feature cards ---------- */
+  .chip { position: absolute; z-index: 20; display: flex; align-items: center; gap: 12px; padding: 12px 18px 12px 12px; border-radius: 20px;
+    background: rgba(255,255,255,.93); backdrop-filter: blur(12px);
+    box-shadow: 0 24px 48px -12px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.6) inset;
+    color: #141414; font-size: 15px; line-height: 1.25; }
+  .chip b { display: block; font-size: 16.5px; }
+  .chip span { color: #6b6b6b; font-size: 13px; }
+  .chip .ic { width: 40px; height: 40px; border-radius: 12px; background: var(--brand); display: grid; place-items: center; }
+</style>
+</head>
+<body>
+  <div class="rings">
+    <i style="width:760px;height:760px"></i><i style="width:1060px;height:1060px"></i>
+    <i style="width:1400px;height:1400px"></i><i style="width:1780px;height:1780px"></i>
+  </div>
+  <div class="floor"></div>
+  <div id="stage"></div>
+  <div class="grain"></div>
+
+<script>
+const IMG = "../public/images/projects/";
+const ICONS = {
+  trophy: '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M17 5h3v2a4 4 0 0 1-4 4M7 5H4v2a4 4 0 0 0 4 4"/>',
+  users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 20a6 6 0 0 0-3-5.2"/>',
+  layout: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>',
+  spark: '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>',
+  receipt: '<path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2V3Z"/><path d="M9 8h6M9 12h6"/>',
+  chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  building: '<rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"/>',
+  devices: '<rect x="2" y="4" width="14" height="10" rx="1.5"/><path d="M6 18h6"/><rect x="17" y="8" width="5" height="12" rx="1.2"/>',
+};
+const icon = (n) => `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[n]}</svg>`;
+const chip = (c) => `<div class="chip" style="${c.style}"><div class="ic">${icon(c.icon)}</div><div><b>${c.title}</b><span>${c.sub}</span></div></div>`;
+
+const laptop = (o) => `<div class="item laptop" style="left:${o.x}px;top:${o.y}px;--w:${o.w}px;z-index:${o.z ?? 5}">
+  <div class="lid"><div class="lid-in"><div class="notch"></div>
+    <div class="lscreen" style="--ar:${o.ar ?? "16/9.2"}"><img src="${IMG + o.img}"><div class="glare"></div></div>
+  </div></div>
+  <div class="base"><div class="base-shadow"></div></div></div>`;
+
+const browser = (o) => `<div class="item browser" style="left:${o.x}px;top:${o.y}px;width:${o.w}px;z-index:${o.z ?? 2};${o.t ? `transform:${o.t};` : ""}">
+  <div class="bar"><i></i><i></i><i></i><div class="url">🔒 ${o.url}</div></div>
+  <div class="bshot" style="--ar:${o.ar ?? "16/9.2"}"><img src="${IMG + o.img}"></div></div>`;
+
+const phone = (o) => `<div class="item phone" style="left:${o.x}px;top:${o.y}px;z-index:${o.z ?? 8};${o.t ? `transform:${o.t};` : ""}">
+  <i class="btn" style="left:-3px;top:112px;height:26px"></i><i class="btn" style="left:-3px;top:160px;height:54px"></i>
+  <i class="btn" style="left:-3px;top:224px;height:54px"></i><i class="btn" style="right:-3px;top:182px;height:82px"></i>
+  <div class="frame"><div class="pbody"><div class="pscreen">
+    <div class="status"><span>9:41</span><span style="display:flex;align-items:center;gap:5px">
+      <svg width="17" height="11" viewBox="0 0 18 12" fill="#111"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+      <svg width="15" height="11" viewBox="0 0 16 12" fill="#111"><path d="M8 2.2c2.4 0 4.6.9 6.3 2.5l1.3-1.4C13.5 1.3 10.9.2 8 .2S2.5 1.3.4 3.3l1.3 1.4C3.4 3.1 5.6 2.2 8 2.2Zm0 3.7c1.4 0 2.7.5 3.7 1.4L13 5.9C11.6 4.6 9.9 3.9 8 3.9s-3.6.7-5 2l1.3 1.4c1-.9 2.3-1.4 3.7-1.4Zm0 3.6c.6 0 1.1.2 1.5.6L8 11.8 6.5 10.1c.4-.4.9-.6 1.5-.6Z"/></svg>
+      <svg width="25" height="12" viewBox="0 0 27 13" fill="#111"><rect x=".5" y=".5" width="22" height="12" rx="3.6" fill="none" stroke="#111" opacity=".4"/><rect x="2.2" y="2.2" width="18.6" height="8.6" rx="2.2"/><path d="M24.3 4.4v4.2c.8-.3 1.4-1.1 1.4-2.1s-.6-1.8-1.4-2.1Z" opacity=".45"/></svg>
+    </span></div>
+    <div class="papp"><img src="${IMG + o.img}"></div>
+    <div class="island"></div><div class="home-ind"></div><div class="glare" style="border-radius:42px"></div>
+  </div></div></div></div>`;
+
+const PROJECTS = {
+  sports: {
+    bg: "radial-gradient(900px 600px at 45% 35%, rgba(80,110,255,.45), transparent 70%), linear-gradient(165deg, #23308a 0%, #141c5c 55%, #080c2c 100%)",
+    floor: "rgba(5,8,30,.6)", brand: "#2f3fb8",
+    html: () =>
+      browser({ x: 690, y: 70, w: 590, img: "sports-management/site-hero.png", url: "gccacademy.in", t: "rotate(3deg)" }) +
+      laptop({ x: 150, y: 196, w: 900, img: "sports-management/dashboard-overview.png" }) +
+      phone({ x: 1000, y: 246, img: "sports-management/add-players-mobile-cropped.jpeg", t: "scale(.86)" }) +
+      chip({ icon: "trophy", title: "Tournaments & brackets", sub: "Fixtures and results", style: "left:150px;top:96px;transform:rotate(-2deg)" }) +
+      chip({ icon: "users", title: "Online team entry", sub: "Squads and documents", style: "left:170px;top:736px;transform:rotate(1.5deg)" }),
+  },
+  propertyflow: {
+    bg: "radial-gradient(900px 600px at 45% 35%, rgba(60,220,150,.35), transparent 70%), linear-gradient(165deg, #138a5c 0%, #0b5c3d 55%, #03281a 100%)",
+    floor: "rgba(2,25,16,.6)", brand: "#14805a",
+    html: () =>
+      browser({ x: 150, y: 70, w: 560, img: "propertyflow/landing.png", url: "propertyflow.ai", t: "rotate(-3deg)", z: 1 }) +
+      browser({ x: 740, y: 84, w: 560, img: "propertyflow/user-dashboard.png", url: "propertyflow.ai/dashboard", t: "rotate(3deg)", z: 1 }) +
+      laptop({ x: 270, y: 236, w: 900, img: "propertyflow/admin-dashboard.png" }) +
+      chip({ icon: "layout", title: "Admin · Agent · User", sub: "Three tailored dashboards", style: "left:150px;top:742px;transform:rotate(-2deg)" }) +
+      chip({ icon: "spark", title: "AI command centre", sub: "Approvals and insights", style: "left:1024px;top:742px;transform:rotate(2deg)" }),
+  },
+  nexapos: {
+    bg: "radial-gradient(900px 600px at 45% 35%, rgba(90,150,255,.45), transparent 70%), linear-gradient(165deg, #2563eb 0%, #1740a8 55%, #0a1c52 100%)",
+    floor: "rgba(6,15,45,.6)", brand: "#2563eb",
+    html: () =>
+      browser({ x: 150, y: 70, w: 560, img: "nexapos/reports.jpeg", url: "nexapos.app/reports", t: "rotate(-3deg)", z: 1 }) +
+      browser({ x: 740, y: 84, w: 560, img: "nexapos/dashboard.jpeg", url: "nexapos.app/dashboard", t: "rotate(3deg)", z: 1 }) +
+      laptop({ x: 270, y: 236, w: 900, img: "nexapos/billing.jpeg" }) +
+      chip({ icon: "receipt", title: "Fast billing", sub: "Product grid and live bill", style: "left:150px;top:742px;transform:rotate(-2deg)" }) +
+      chip({ icon: "chart", title: "Daily reports", sub: "Sales by day and category", style: "left:1040px;top:742px;transform:rotate(2deg)" }),
+  },
+  softone: {
+    bg: "radial-gradient(900px 600px at 50% 30%, rgba(255,255,255,.10), transparent 70%), linear-gradient(165deg, #2b2b30 0%, #19191c 55%, #0a0a0b 100%)",
+    floor: "rgba(0,0,0,.6)", brand: "#d12a2a",
+    html: () =>
+      laptop({ x: 230, y: 118, w: 980, img: "softone/softone-cover.jpg", ar: "3356/1918" }) +
+      chip({ icon: "building", title: "Trading & contracting", sub: "Seven service lines, Doha", style: "left:150px;top:660px;transform:rotate(-2deg)" }) +
+      chip({ icon: "devices", title: "Designed & developed", sub: "Responsive corporate site", style: "left:990px;top:86px;transform:rotate(2deg)" }),
+  },
+};
+
+const key = new URLSearchParams(location.search).get("p") || "sports";
+const P = PROJECTS[key];
+document.body.style.setProperty("--bg", P.bg);
+document.body.style.setProperty("--floor", P.floor);
+document.body.style.setProperty("--brand", P.brand);
+document.getElementById("stage").innerHTML = P.html();
+</script>
+</body>
+</html>

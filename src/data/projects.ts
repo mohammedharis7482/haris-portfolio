@@ -210,11 +210,18 @@ export const projects: Project[] = [
       "Live website: softone.qa. The site is organised into Home, About, Services (seven service pages), Clients, Industries and Contact.",
     cover: img(
       soft,
-      "softone-cover.jpg",
-      "SoftOne Qatar home page: a full-width construction photograph with the headline “Building trust. Delivering excellence.”, a navigation bar and two buttons.",
-      { focus: "30% 50%" },
+      "softone-cover-mockup.jpg",
+      "The SoftOne Qatar home page on a laptop against a dark backdrop, with cards for its seven trading and contracting service lines and the responsive design and build.",
+      { width: 2880, height: 1800 },
     ),
-    gallery: [],
+    gallery: [
+      img(
+        soft,
+        "softone-cover.jpg",
+        "SoftOne Qatar home page: a full-width construction photograph with the headline “Building trust. Delivering excellence.”, a navigation bar and two buttons.",
+        { caption: "Website · Home" },
+      ),
+    ],
     caseStudy: {
       context: [
         "SoftOne is a trading and contracting company based in Doha, Qatar. Its website presents seven service lines: civil works, dental materials, water treatment, PRO services, hospitality services, textiles and materials, and road marking.",
@@ -254,11 +261,15 @@ export const projects: Project[] = [
     deliveryStatus: "Live website: gccacademy.in",
     cover: img(
       sports,
-      "dashboard-overview.png",
-      "Admin dashboard Overview: counts for tournaments, open registrations, pending verifications and upcoming matches, a recent activity feed of team entries, and quick actions.",
-      { focus: "left top", width: 3360, height: 1924 },
+      "sports-cover-mockup.jpg",
+      "The academy admin dashboard on a laptop, the public website in a browser window behind it and the mobile add-players form on a phone, on a navy backdrop with cards for tournaments and online team entry.",
+      { width: 2880, height: 1800 },
     ),
     gallery: [
+      img(sports, "dashboard-overview.png", "Admin dashboard Overview: counts for tournaments, open registrations, pending verifications and upcoming matches, a recent activity feed of team entries, and quick actions.", {
+        caption: "Admin · Overview",
+        focus: "left top",
+      }),
       img(sports, "bracket-cropped.jpeg", "Admin dashboard: a U-13 tournament bracket showing quarter-final, semi-final and final rounds.", {
         caption: "Admin · Tournament bracket",
         focus: "left top",
@@ -361,9 +372,12 @@ export const projects: Project[] = [
     ],
     links: [],
     deliveryStatus: "Personal, self-initiated project. Not a client deployment.",
-    cover: img(pf, "landing.png", "PropertyFlow AI landing page with a headline, call-to-action buttons and a property preview card.", {
-      focus: "left top",
-    }),
+    cover: img(
+      pf,
+      "propertyflow-cover-mockup.jpg",
+      "The PropertyFlow AI admin dashboard on a laptop, with the landing page and the user dashboard in browser windows behind it, on a green backdrop with cards for the three dashboards and the AI command centre.",
+      { width: 2880, height: 1800 },
+    ),
     gallery: [
       img(pf, "landing.png", "PropertyFlow AI landing page with a headline, call-to-action buttons and a property preview card.", {
         caption: "Landing page",
@@ -407,9 +421,12 @@ export const projects: Project[] = [
     ],
     links: [],
     deliveryStatus: "Personal, self-initiated project. Not a client deployment.",
-    cover: img(nexa, "dashboard.jpeg", "NexaPOS dashboard showing today's sales, bills, a seven-day sales chart and payment breakdown.", {
-      focus: "left top",
-    }),
+    cover: img(
+      nexa,
+      "nexapos-cover-mockup.jpg",
+      "The NexaPOS billing screen on a laptop, with the reports and dashboard screens in browser windows behind it, on a blue backdrop with cards for fast billing and daily reports.",
+      { width: 2880, height: 1800 },
+    ),
     gallery: [
       img(nexa, "dashboard.jpeg", "NexaPOS dashboard showing today's sales, bills, a seven-day sales chart and payment breakdown.", {
         caption: "Dashboard",
