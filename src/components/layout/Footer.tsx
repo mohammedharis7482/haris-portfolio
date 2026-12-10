@@ -23,7 +23,7 @@ export function Footer() {
             </p>
             <a
               href={`mailto:${site.email}`}
-              className="block break-all text-2xl font-medium underline decoration-current/30 underline-offset-8 transition-colors hover:text-accent sm:text-3xl md:text-4xl"
+              className="block break-all text-2xl font-medium underline decoration-current/30 underline-offset-8 transition-colors hover:text-accent-on-invert sm:text-3xl md:text-4xl"
             >
               {site.email}
             </a>
@@ -41,7 +41,7 @@ export function Footer() {
               <ul className="space-y-3">
                 {pages.map((p) => (
                   <li key={p.href}>
-                    <Link href={p.href} className="transition-colors hover:text-accent">
+                    <Link href={p.href} className="transition-colors hover:text-accent-on-invert">
                       {p.label}
                     </Link>
                   </li>
@@ -53,7 +53,7 @@ export function Footer() {
               <ul className="space-y-3">
                 {socials.map((s) => (
                   <li key={s.label}>
-                    <a href={s.url} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-accent">
+                    <a href={s.url} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-accent-on-invert">
                       {s.label}
                     </a>
                   </li>
@@ -64,7 +64,7 @@ export function Footer() {
               <p className="mb-5 text-xs font-semibold uppercase tracking-[0.18em] opacity-60">Contact</p>
               <ul className="space-y-3">
                 <li>
-                  <a href={site.phoneHref} className="transition-colors hover:text-accent">
+                  <a href={site.phoneHref} className="transition-colors hover:text-accent-on-invert">
                     {site.phone}
                   </a>
                 </li>
@@ -85,7 +85,7 @@ export function Footer() {
           <p>
             © {site.copyrightYear} {site.name}. All rights reserved.
           </p>
-          <a href="#main" className="inline-flex items-center gap-2 font-semibold uppercase tracking-[0.14em] hover:text-accent">
+          <a href="#main" className="inline-flex items-center gap-2 font-semibold uppercase tracking-[0.14em] hover:text-accent-on-invert">
             Back to top <ArrowUp className="size-4" aria-hidden />
           </a>
         </div>

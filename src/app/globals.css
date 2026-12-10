@@ -11,11 +11,12 @@
   --ink: #121212;         /* primary text */
   --muted: #5f5d58;       /* secondary text (AA on --bg) */
   --line: rgb(18 18 18 / 0.14);
-  --accent: #ff5a1f;      /* signal orange (fills, large marks) */
+  --accent: #d4400c;      /* burnt orange fills; white text on it = 4.6:1 */
   --accent-fg: #c2410c;   /* orange for text on light surfaces (4.6:1 on --bg) */
-  --accent-ink: #121212;  /* text on accent */
+  --accent-ink: #ffffff;  /* text on accent */
   --invert-bg: #121212;   /* inverted blocks (footer, CTA) */
   --invert-ink: #f3f1ec;
+  --accent-on-invert: #ff6a33; /* orange text on the inverted footer (6.6:1) */
   color-scheme: light;
 }
 
@@ -26,11 +27,12 @@
   --ink: #eeebe4;
   --muted: #a3a09a;
   --line: rgb(238 235 228 / 0.14);
-  --accent: #ff6a33;
-  --accent-fg: #ff6a33;
-  --accent-ink: #0f0f0e;
+  --accent: #d4400c;      /* same fill as light, so white text stays readable */
+  --accent-fg: #ff6a33;   /* brighter orange for text on the dark background (6.7:1) */
+  --accent-ink: #ffffff;
   --invert-bg: #eeebe4;
   --invert-ink: #0f0f0e;
+  --accent-on-invert: #b93a0b; /* orange text on the light footer in dark mode */
   color-scheme: dark;
 }
 
@@ -46,6 +48,7 @@
   --color-accent-ink: var(--accent-ink);
   --color-invert-bg: var(--invert-bg);
   --color-invert-ink: var(--invert-ink);
+  --color-accent-on-invert: var(--accent-on-invert);
 
   --font-display: var(--font-anton), "Impact", "Arial Narrow", sans-serif;
   --font-sans: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;

@@ -13,7 +13,7 @@ const portrait = `data:image/png;base64,${await readFile(join(process.cwd(), "as
 
 const INK = "#121212";
 const PAPER = "#f3f1ec";
-const ACCENT = "#ff5a1f";
+const ACCENT = "#d4400c";
 
 /** Share card: name in the display face on paper, portrait on the accent panel. */
 export default function OpenGraphImage() {
