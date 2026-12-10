@@ -49,7 +49,7 @@ export default function ContactPage() {
         on thoughtful digital products.
       </PageHero>
 
-      <section aria-labelledby="form-title" className="py-20 md:py-28">
+      <section aria-labelledby="form-title" className="py-14 sm:py-20 md:py-28">
         <Container className="grid gap-16 lg:grid-cols-12 lg:gap-10">
           <aside aria-label="Contact details" className="lg:col-span-4">
             <div className="lg:sticky lg:top-28">

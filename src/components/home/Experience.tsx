@@ -4,7 +4,7 @@ import { Reveal } from "@/components/ui/Reveal";
 
 export function Experience({ index = "05" }: { index?: string }) {
   return (
-    <section aria-labelledby="experience-title" className="bg-surface py-24 md:py-36">
+    <section aria-labelledby="experience-title" className="bg-surface py-16 sm:py-24 md:py-36">
       <Container>
         <SectionHeading
           id="experience-title"

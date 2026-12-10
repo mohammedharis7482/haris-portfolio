@@ -12,7 +12,7 @@ const stats = [
 
 export function AboutIntro() {
   return (
-    <section aria-labelledby="about-title" className="py-24 md:py-36">
+    <section aria-labelledby="about-title" className="py-16 sm:py-24 md:py-36">
       <Container className="grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-3">
           <SectionLabel index="01">About</SectionLabel>
@@ -41,11 +41,11 @@ export function AboutIntro() {
             </div>
           </Reveal>
 
-          <dl className="mt-16 grid gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-3 md:mt-24">
+          <dl className="mt-16 grid grid-cols-3 gap-px overflow-hidden rounded-3xl border border-line bg-line md:mt-24">
             {stats.map((s, i) => (
-              <Reveal key={s.label} delay={i * 0.08} className="bg-bg p-6 md:p-8">
-                <dt className="text-sm text-muted">{s.label}</dt>
-                <dd className="display mt-4 text-[clamp(3rem,6vw,5rem)]">{s.value}</dd>
+              <Reveal key={s.label} delay={i * 0.08} className="bg-bg p-4 sm:p-6 md:p-8">
+                <dt className="text-xs leading-snug text-muted sm:text-sm">{s.label}</dt>
+                <dd className="display mt-3 text-[clamp(2.25rem,6vw,5rem)] sm:mt-4">{s.value}</dd>
               </Reveal>
             ))}
           </dl>

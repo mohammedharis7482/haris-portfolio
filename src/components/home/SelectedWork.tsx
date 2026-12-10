@@ -8,7 +8,7 @@ const FEATURED = 4;
 export function SelectedWork() {
   const featured = projects.slice(0, FEATURED);
   return (
-    <section aria-labelledby="work-title" className="py-24 md:py-36">
+    <section aria-labelledby="work-title" className="py-16 sm:py-24 md:py-36">
       <Container>
         <SectionHeading
           id="work-title"

@@ -4,7 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import avatar from "../../../public/images/profile/haris-avatar.png";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useScroll, useSpring } from "motion/react";
+import { Magnetic } from "@/components/motion/Magnetic";
 import { useEffect, useRef, useState } from "react";
 import { site, socials } from "@/data/site";
 import { Container, Button } from "@/components/ui/primitives";
@@ -23,10 +24,22 @@ export function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 260, damping: 40, mass: 0.3 });
 
+  // Hide while scrolling down (more room to read), reveal on any scroll up.
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 24);
+      if (Math.abs(y - last) > 6) {
+        setHidden(y > last && y > 160);
+        last = y;
+      }
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -64,8 +77,9 @@ export function Header() {
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-300",
+        "fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter,translate] duration-500 ease-out-expo",
         scrolled && !open ? "border-b border-line bg-bg/80 backdrop-blur-md" : "border-b border-transparent",
+        hidden && !open && "-translate-y-full",
       )}
     >
       <Container className="flex h-18 items-center justify-between gap-4 md:h-20">
@@ -84,7 +98,7 @@ export function Header() {
               href={l.href}
               aria-current={isActive(l.href) ? "page" : undefined}
               className={cn(
-                "rounded-full px-4 py-2 text-sm font-semibold uppercase tracking-[0.1em] transition-colors hover:text-accent-fg",
+                "link-underline mx-3 py-1 text-sm font-semibold uppercase tracking-[0.1em] transition-colors hover:text-ink",
                 isActive(l.href) ? "text-ink" : "text-muted",
               )}
             >
@@ -96,9 +110,11 @@ export function Header() {
         <div className="relative z-10 flex items-center gap-2">
           <ThemeToggle />
           <div className="hidden md:block">
-            <Button href="/contact" variant="solid">
-              Let&apos;s talk
-            </Button>
+            <Magnetic strength={0.22}>
+              <Button href="/contact" variant="solid">
+                Let&apos;s talk
+              </Button>
+            </Magnetic>
           </div>
           <button
             ref={menuButton}
@@ -126,6 +142,16 @@ export function Header() {
           </button>
         </div>
       </Container>
+
+      {/* Reading progress */}
+      <motion.div
+        aria-hidden
+        className={cn(
+          "absolute inset-x-0 -bottom-px h-[2px] origin-left bg-accent transition-opacity duration-300",
+          scrolled && !open ? "opacity-100" : "opacity-0",
+        )}
+        style={{ scaleX: progress }}
+      />
 
       <AnimatePresence>
         {open && (

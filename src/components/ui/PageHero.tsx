@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Container, SectionLabel } from "@/components/ui/primitives";
+import { MaskTextOnLoad } from "@/components/ui/MaskText";
 
 /** Top-of-page header for inner pages: eyebrow, giant title, supporting copy. */
 export function PageHero({
@@ -20,8 +21,10 @@ export function PageHero({
         <div className="animate-rise">
           <SectionLabel>{label}</SectionLabel>
         </div>
-        <h1 className="display animate-rise mt-8 text-mega leading-[0.85]" style={{ animationDelay: "0.08s" }}>
-          {title}
+        <h1 className="display mt-8 text-mega leading-[0.85]">
+          <MaskTextOnLoad delay={0.05} stagger={0.1}>
+            {title}
+          </MaskTextOnLoad>
         </h1>
         {(children || aside) && (
           <div

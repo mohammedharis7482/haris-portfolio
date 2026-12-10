@@ -2,17 +2,22 @@ import { Plus } from "lucide-react";
 import { faq } from "@/data/faq";
 import { Container, Button, SectionLabel } from "@/components/ui/primitives";
 import { Reveal } from "@/components/ui/Reveal";
+import { MaskText } from "@/components/ui/MaskText";
 
 export function Faq() {
   return (
-    <section aria-labelledby="faq-title" className="py-24 md:py-36">
+    <section aria-labelledby="faq-title" className="py-16 sm:py-24 md:py-36">
       <Container className="grid gap-12 lg:grid-cols-12">
         <div className="space-y-6 lg:col-span-5">
           <SectionLabel index="06">FAQ</SectionLabel>
           <h2 id="faq-title" className="display text-section">
-            Common
-            <br />
-            questions
+            <MaskText>
+              <>
+                Common
+                <br />
+                questions
+              </>
+            </MaskText>
           </h2>
           <p className="max-w-sm text-muted">Something else on your mind? I&apos;m happy to answer it directly.</p>
           <Button href="/contact" variant="outline">

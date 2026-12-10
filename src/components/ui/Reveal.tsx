@@ -14,11 +14,14 @@ export function Reveal({
   delay = 0,
   className,
   as: Tag = "div",
+  variant = "fade",
 }: {
   children: ReactNode;
   delay?: number;
   className?: string;
-  as?: "div" | "li";
+  as?: "div" | "li" | "span";
+  /** fade: fade + lift. mask: lines slide up from behind a mask. image: clip unveil + settle. */
+  variant?: "fade" | "mask" | "image";
 }) {
   const ref = useRef<HTMLElement>(null);
 
@@ -42,7 +45,7 @@ export function Reveal({
     <Tag
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       ref={ref as any}
-      data-reveal=""
+      data-reveal={variant === "fade" ? "" : variant}
       className={className}
       style={{ "--reveal-delay": `${delay}s` } as CSSProperties}
     >

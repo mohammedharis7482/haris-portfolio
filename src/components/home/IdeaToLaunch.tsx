@@ -2,6 +2,7 @@ import { ArrowRight } from "lucide-react";
 import { tools } from "@/data/profile";
 import { Container } from "@/components/ui/primitives";
 import { Reveal } from "@/components/ui/Reveal";
+import { MaskText } from "@/components/ui/MaskText";
 
 const stages = [
   {
@@ -24,13 +25,17 @@ const stages = [
 /** "One person, idea to launch": the full-stack pitch as a three-stage band. */
 export function IdeaToLaunch() {
   return (
-    <section aria-labelledby="launch-title" className="bg-invert-bg py-24 text-invert-ink md:py-32">
+    <section aria-labelledby="launch-title" className="bg-invert-bg py-16 text-invert-ink sm:py-24 md:py-32">
       <Container>
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <h2 id="launch-title" className="display text-section">
-            From idea
-            <br />
-            to launch<span className="text-accent-on-invert">.</span>
+            <MaskText>
+              <>
+                From idea
+                <br />
+                to launch<span className="text-accent-on-invert">.</span>
+              </>
+            </MaskText>
           </h2>
           <p className="max-w-md text-lg leading-relaxed opacity-70">
             I don&apos;t hand off and hope. I design the product, build it end to end and ship it, so what gets approved

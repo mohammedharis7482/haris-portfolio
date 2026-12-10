@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { ViewTransition } from "react";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Anton, Inter_Tight } from "next/font/google";
@@ -11,6 +12,7 @@ import { ThemeScript } from "@/components/theme/ThemeScript";
 import { SmoothScroll } from "@/components/providers/SmoothScroll";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { CursorLabel } from "@/components/motion/CursorLabel";
 
 const anton = Anton({
   variable: "--font-anton",
@@ -80,7 +82,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         <SmoothScroll />
         <Header />
-        <main id="main">{children}</main>
+        {/* Page content crossfades between routes; covers morph via named transitions. */}
+        <ViewTransition>
+          <main id="main">{children}</main>
+        </ViewTransition>
+        <CursorLabel />
         <Footer />
         <Analytics />
         <SpeedInsights />

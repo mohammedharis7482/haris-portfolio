@@ -51,9 +51,12 @@ export function Marquee({
       role="region"
       aria-label={label}
     >
-      <div className="marquee-track flex w-max">
-        {row(false)}
-        {row(true)}
+      {/* Text fades out before the pause button so they never overlap. */}
+      <div className="flex min-w-0 flex-1 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_28px,black_calc(100%-84px),transparent_calc(100%-52px))]">
+        <div className="marquee-track flex w-max">
+          {row(false)}
+          {row(true)}
+        </div>
       </div>
       <button
         type="button"

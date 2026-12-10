@@ -59,7 +59,7 @@ export default function ResumePage() {
         <span className="font-semibold text-ink">{site.title}</span> · {site.location}
       </PageHero>
 
-      <section aria-label="Resume details" className="py-20 md:py-28 print:py-6">
+      <section aria-label="Resume details" className="py-14 sm:py-20 md:py-28 print:py-6">
         <Container className="grid gap-16 lg:grid-cols-12 lg:gap-10 print:block">
           <aside aria-label="Profile and skills" className="space-y-10 lg:col-span-4 print:mb-8">
             <Block title="Contact">

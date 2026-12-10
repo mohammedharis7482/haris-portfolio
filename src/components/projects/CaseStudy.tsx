@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, Info } from "lucide-react";
 import type { ReactNode } from "react";
@@ -6,8 +5,10 @@ import { kindLabel, type Project, type ProjectImage } from "@/data/projects";
 import { Container, Button, SectionLabel } from "@/components/ui/primitives";
 import { Reveal } from "@/components/ui/Reveal";
 import { ProjectFigure } from "./ProjectFigure";
+import { CoverFrame } from "./CoverFrame";
 import { imageSizes } from "@/data/image-sizes";
 import { cn } from "@/lib/cn";
+import { MaskText, MaskTextOnLoad } from "@/components/ui/MaskText";
 
 /**
  * "Information required" markers are an authoring aid: shown in development,
@@ -205,11 +206,8 @@ export function CaseStudy({ project, next }: { project: Project; next: Project }
             </Link>
             <SectionLabel className="mt-10">{kindLabel[kind]}</SectionLabel>
           </div>
-          <h1
-            className="display animate-rise mt-6 max-w-[14ch] text-[clamp(3rem,9vw,8.5rem)] text-balance"
-            style={{ animationDelay: "0.08s" }}
-          >
-            {title}
+          <h1 className="display mt-6 max-w-[14ch] text-[clamp(3rem,9vw,8.5rem)] text-balance">
+            <MaskTextOnLoad delay={0.08}>{title}</MaskTextOnLoad>
           </h1>
           <p
             className="animate-rise mt-8 max-w-2xl text-lg leading-relaxed text-muted md:text-xl"
@@ -233,30 +231,28 @@ export function CaseStudy({ project, next }: { project: Project; next: Project }
       </header>
 
       {cover && (
-        <Container className="animate-rise" style={{ animationDelay: "0.3s" }}>
-          <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] bg-surface sm:aspect-[16/9]">
-            <Image
-              src={cover.src}
-              alt={cover.alt}
-              fill
-              priority
-              sizes="(min-width: 1440px) 1360px, 100vw"
-              className="object-cover"
-              style={{ objectPosition: cover.focus ?? "center" }}
-            />
-          </div>
+        <Container>
+          <CoverFrame
+            slug={project.slug}
+            cover={cover}
+            priority
+            reveal="load"
+            hoverZoom={false}
+            sizes="(min-width: 1440px) 1360px, 100vw"
+            className="aspect-[4/3] rounded-[2rem] sm:aspect-[16/9]"
+          />
         </Container>
       )}
 
-      <div className="py-16 md:py-24">
+      <div className="py-8 sm:py-16 md:py-24">
         {visible.map((b, i) => (
           <section key={b.id} id={b.id} aria-labelledby={`${b.id}-title`} className="scroll-mt-28">
-            <Container className="grid gap-8 border-t border-line py-14 md:py-20 lg:grid-cols-12 lg:gap-10">
+            <Container className="grid gap-8 border-t border-line py-10 sm:py-14 md:py-20 lg:grid-cols-12 lg:gap-10">
               <div className="lg:col-span-4">
                 <div className="lg:sticky lg:top-28">
                   <SectionLabel index={String(i + 1).padStart(2, "0")} />
                   <h2 id={`${b.id}-title`} className="display mt-5 text-[clamp(2.25rem,4vw,3.75rem)]">
-                    {b.title}
+                    <MaskText>{b.title}</MaskText>
                   </h2>
                 </div>
               </div>
@@ -274,7 +270,7 @@ export function CaseStudy({ project, next }: { project: Project; next: Project }
 function NextProject({ project }: { project: Project }) {
   return (
     <nav aria-label="Next project" className="border-t border-line">
-      <Link href={`/projects/${project.slug}`} className="group block py-16 md:py-24">
+      <Link href={`/projects/${project.slug}`} data-cursor="Next" className="group block py-12 sm:py-16 md:py-24">
         <Container className="grid items-center gap-10 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <SectionLabel>Next project</SectionLabel>
@@ -288,18 +284,13 @@ function NextProject({ project }: { project: Project }) {
               </span>
             </p>
           </div>
-          {project.cover && (
-            <div className="relative aspect-[16/10] overflow-hidden rounded-[1.75rem] bg-surface lg:col-span-5">
-              <Image
-                src={project.cover.src}
-                alt=""
-                fill
-                sizes="(min-width: 1024px) 40vw, 100vw"
-                className="object-cover transition-transform duration-[1.2s] ease-out-expo group-hover:scale-[1.05]"
-                style={{ objectPosition: project.cover.focus ?? "center" }}
-              />
-            </div>
-          )}
+          <CoverFrame
+            slug={project.slug}
+            cover={project.cover}
+            alt=""
+            sizes="(min-width: 1024px) 40vw, 100vw"
+            className="aspect-[16/10] rounded-[1.75rem] lg:col-span-5"
+          />
         </Container>
       </Link>
     </nav>

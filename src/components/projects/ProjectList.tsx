@@ -1,11 +1,11 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { useState } from "react";
 import { kindLabel, type Project, type ProjectKind } from "@/data/projects";
 import { cn } from "@/lib/cn";
+import { CoverFrame } from "./CoverFrame";
 
 type Filter = "all" | ProjectKind;
 
@@ -55,6 +55,7 @@ export function ProjectList({ projects }: { projects: Project[] }) {
             <li key={p.slug} className="border-b border-line">
               <Link
                 href={`/projects/${p.slug}`}
+                data-cursor="View"
                 className="group grid gap-8 py-10 md:py-14 lg:grid-cols-12 lg:items-center lg:gap-10"
               >
                 <div className="flex flex-col gap-5 lg:col-span-5">
@@ -80,19 +81,13 @@ export function ProjectList({ projects }: { projects: Project[] }) {
                   </span>
                 </div>
 
-                <div className="relative aspect-[16/10] overflow-hidden rounded-[1.75rem] bg-surface lg:col-span-7">
-                  {p.cover && (
-                    <Image
-                      src={p.cover.src}
-                      alt={p.cover.alt}
-                      fill
-                      sizes="(min-width: 1024px) 58vw, 100vw"
-                      priority={n <= 2}
-                      className="object-cover transition-transform duration-[1.2s] ease-out-expo group-hover:scale-[1.04]"
-                      style={{ objectPosition: p.cover.focus ?? "center" }}
-                    />
-                  )}
-                </div>
+                <CoverFrame
+                  slug={p.slug}
+                  cover={p.cover}
+                  priority={n <= 2}
+                  sizes="(min-width: 1024px) 58vw, 100vw"
+                  className="aspect-[16/10] rounded-[1.75rem] lg:col-span-7"
+                />
               </Link>
             </li>
           );

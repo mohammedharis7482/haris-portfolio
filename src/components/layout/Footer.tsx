@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowUp } from "lucide-react";
 import { site, socials } from "@/data/site";
 import { Container, Button } from "@/components/ui/primitives";
+import { Magnetic } from "@/components/motion/Magnetic";
 
 const pages = [
   { label: "Home", href: "/" },
@@ -30,9 +31,11 @@ export function Footer() {
             <p className="max-w-md opacity-70">
               {site.title}. {site.location} · {site.origin}.
             </p>
-            <Button href={site.cv.href} variant="accent" download className="hover:bg-invert-ink! hover:text-invert-bg!">
-              Download CV
-            </Button>
+            <Magnetic>
+              <Button href={site.cv.href} variant="accent" download className="hover:bg-invert-ink! hover:text-invert-bg!">
+                Download CV
+              </Button>
+            </Magnetic>
           </div>
 
           <nav aria-label="Footer" className="grid grid-cols-2 gap-10 sm:grid-cols-3 lg:col-span-6">
@@ -41,7 +44,7 @@ export function Footer() {
               <ul className="space-y-3">
                 {pages.map((p) => (
                   <li key={p.href}>
-                    <Link href={p.href} className="transition-colors hover:text-accent-on-invert">
+                    <Link href={p.href} className="link-underline transition-colors hover:text-accent-on-invert">
                       {p.label}
                     </Link>
                   </li>
@@ -53,7 +56,7 @@ export function Footer() {
               <ul className="space-y-3">
                 {socials.map((s) => (
                   <li key={s.label}>
-                    <a href={s.url} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-accent-on-invert">
+                    <a href={s.url} target="_blank" rel="noopener noreferrer" className="link-underline transition-colors hover:text-accent-on-invert">
                       {s.label}
                     </a>
                   </li>
@@ -64,7 +67,7 @@ export function Footer() {
               <p className="mb-5 text-xs font-semibold uppercase tracking-[0.18em] opacity-60">Contact</p>
               <ul className="space-y-3">
                 <li>
-                  <a href={site.phoneHref} className="transition-colors hover:text-accent-on-invert">
+                  <a href={site.phoneHref} className="link-underline transition-colors hover:text-accent-on-invert">
                     {site.phone}
                   </a>
                 </li>

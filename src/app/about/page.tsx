@@ -50,7 +50,7 @@ export default function AboutPage() {
       </PageHero>
 
       {/* Story */}
-      <section aria-labelledby="story-title" className="py-24 md:py-36">
+      <section aria-labelledby="story-title" className="py-16 sm:py-24 md:py-36">
         <Container className="grid gap-14 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-5">
             <div className="lg:sticky lg:top-28">
@@ -129,7 +129,7 @@ export default function AboutPage() {
       <Process index="01" />
 
       {/* Tools */}
-      <section aria-labelledby="tools-title" className="bg-surface py-24 md:py-36">
+      <section aria-labelledby="tools-title" className="bg-surface py-16 sm:py-24 md:py-36">
         <Container>
           <SectionHeading
             id="tools-title"

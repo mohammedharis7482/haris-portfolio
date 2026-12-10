@@ -4,6 +4,8 @@ import { site } from "@/data/site";
 import { experience } from "@/data/experience";
 import { Container, Button } from "@/components/ui/primitives";
 import { Marquee } from "@/components/ui/Marquee";
+import { Parallax } from "@/components/motion/Parallax";
+import { Magnetic } from "@/components/motion/Magnetic";
 import portrait from "../../../public/images/profile/haris-cutout.png";
 
 const roles = ["UI/UX Designer", "Full-Stack Developer", "Mobile Apps", "Design → Develop → Deploy"];
@@ -41,22 +43,27 @@ export function Hero() {
                   <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-60 motion-reduce:animate-none" />
                   <span className="relative inline-flex size-2 rounded-full bg-accent" />
                 </span>
-                {site.location} · Open to opportunities
+                <span className="sm:hidden">Qatar · Open to work</span>
+                <span className="hidden sm:inline">{site.location} · Open to opportunities</span>
               </p>
             </div>
 
             <h1 id="hero-title" className="display mt-8">
-              <span
-                className="animate-rise block text-[clamp(1.75rem,4vw,3.25rem)] text-muted"
-                style={{ animationDelay: "0.08s" }}
-              >
-                Hello, I&apos;m
+              {/* Each line slides up from behind a mask on load (CSS only). */}
+              <span className="mask-line text-[clamp(1.75rem,4vw,3.25rem)] text-muted">
+                <span className="mask-in" style={{ animationDelay: "0.05s" }}>
+                  Hello, I&apos;m
+                </span>
               </span>
-              <span className="animate-rise block text-hero" style={{ animationDelay: "0.16s" }}>
-                Mohammed
+              <span className="mask-line text-hero">
+                <span className="mask-in" style={{ animationDelay: "0.15s" }}>
+                  Mohammed
+                </span>
               </span>
-              <span className="animate-rise block text-hero" style={{ animationDelay: "0.24s" }}>
-                Haris<span className="text-accent-fg">.</span>
+              <span className="mask-line text-hero">
+                <span className="mask-in" style={{ animationDelay: "0.25s" }}>
+                  Haris<span className="text-accent-fg">.</span>
+                </span>
               </span>
             </h1>
 
@@ -64,12 +71,16 @@ export function Hero() {
               <p className="mt-8 max-w-xl text-xl font-medium leading-snug md:text-2xl">{site.hero}</p>
               <p className="mt-4 max-w-xl text-base leading-relaxed text-muted md:text-lg">{site.intro}</p>
               <div className="mt-10 flex flex-wrap gap-3">
-                <Button href="/projects" variant="accent">
-                  Explore my work
-                </Button>
-                <Button href="/contact" variant="outline">
-                  Get in touch
-                </Button>
+                <Magnetic>
+                  <Button href="/projects" variant="accent">
+                    Explore my work
+                  </Button>
+                </Magnetic>
+                <Magnetic>
+                  <Button href="/contact" variant="outline">
+                    Get in touch
+                  </Button>
+                </Magnetic>
               </div>
             </div>
           </div>
@@ -78,26 +89,36 @@ export function Hero() {
             <div className="relative mx-auto max-w-md lg:max-w-none">
               <div className="@container relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-accent">
                 {/* Name behind the cutout, sized to the panel's own width (container units). */}
-                <span
-                  className="display pointer-events-none absolute inset-x-0 top-[5%] select-none text-center text-[37cqw] leading-[0.8] text-accent-ink/15"
-                  aria-hidden
-                >
-                  Haris
-                </span>
+                <Parallax mode="page" range={[0, 110]} className="absolute inset-x-0 top-[5%]">
+                  <span
+                    className="display pointer-events-none block select-none text-center text-[37cqw] leading-[0.8] text-accent-ink/15"
+                    aria-hidden
+                  >
+                    Haris
+                  </span>
+                </Parallax>
+                <Parallax mode="page" range={[0, 46]} className="absolute inset-x-0 bottom-0 h-[94%]">
                 <Image
                   src={portrait}
                   alt="Mohammed Haris, smiling with arms crossed, wearing a black shirt."
                   priority
                   placeholder="blur"
                   sizes="(min-width: 1024px) 40vw, (min-width: 640px) 28rem, 100vw"
-                  className="absolute inset-x-0 bottom-0 h-[94%] w-full object-contain object-bottom"
+                  className="h-full w-full object-contain object-bottom"
                 />
+                </Parallax>
               </div>
               <RoleBadge />
               <div className="absolute -bottom-5 right-4 rounded-2xl border border-line bg-bg px-5 py-4 shadow-sm md:right-6">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">Currently</p>
                 <p className="mt-1 font-semibold">{current.company}</p>
                 <p className="text-sm text-muted">{current.role}</p>
+                {current.meta && (
+                  <p className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-surface px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-muted">
+                    <span className="size-1.5 rounded-full bg-emerald-500" aria-hidden />
+                    {current.meta}
+                  </p>
+                )}
               </div>
             </div>
           </div>

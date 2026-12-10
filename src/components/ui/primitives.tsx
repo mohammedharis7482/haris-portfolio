@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/cn";
+import { MaskText } from "./MaskText";
 
 export function Container({ className, ...props }: ComponentProps<"div">) {
   return <div className={cn("mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10", className)} {...props} />;
@@ -87,7 +88,7 @@ export function SectionHeading({
       <div className="space-y-5">
         <SectionLabel index={index}>{label}</SectionLabel>
         <h2 id={id} className="display text-section">
-          {title}
+          <MaskText>{title}</MaskText>
         </h2>
       </div>
       {action && <div className="shrink-0">{action}</div>}
