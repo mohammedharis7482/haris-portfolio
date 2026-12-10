@@ -199,7 +199,7 @@ export function CaseStudy({ project, next }: { project: Project; next: Project }
           <div className="animate-rise">
             <Link
               href="/projects"
-              className="group inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.12em] text-muted transition-colors hover:text-ink"
+              className="group inline-flex min-h-11 items-center gap-2 text-sm font-semibold uppercase tracking-[0.12em] text-muted transition-colors hover:text-ink"
             >
               <ArrowLeft className="size-4 transition-transform group-hover:-translate-x-1" aria-hidden />
               All projects

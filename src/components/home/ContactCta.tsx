@@ -28,14 +28,14 @@ export function ContactCta({ showTools = true }: { showTools?: boolean }) {
           Have a project or opportunity in mind? Let&apos;s talk.
         </h2>
         {/* Full-cover link sits under the marquee's pause button (no nested interactive elements). */}
-        <Link href="/contact" className="absolute inset-0 z-[1] focus-visible:outline-offset-[-6px]" aria-label="Contact me" />
+        <Link href="/contact" className="absolute inset-0 z-[1] focus-visible:outline-accent-ink focus-visible:outline-offset-[-6px]" aria-label="Contact me" />
         <Marquee
           label="Contact call to action"
           items={["Let's work together", "Have a project in mind?"]}
           separator={<ArrowUpRight className="inline size-[0.8em] align-middle" strokeWidth={2.5} />}
           duration={22}
           itemClassName="display text-[clamp(4rem,11vw,10rem)] leading-none"
-          className="pointer-events-none bg-accent [&_button]:pointer-events-auto [&_button]:z-[2] [&_button]:border-accent-ink/40"
+          className="pointer-events-none bg-accent [&_button]:pointer-events-auto [&_button]:z-[2] [&_button]:border-accent-ink/40 [&_button]:focus-visible:outline-accent-ink"
         />
       </div>
     </section>

@@ -25,12 +25,13 @@ export type FieldErrors = Partial<Record<keyof EnquiryFields, string>>;
 
 export type EnquiryState =
   | { status: "idle" }
-  | { status: "invalid"; errors: FieldErrors; values: EnquiryFields }
+  | { status: "invalid"; errors: FieldErrors; values: EnquiryFields; formError?: string }
   | { status: "success" }
   /** Email service not configured or failed: the form offers a mailto fallback. */
   | { status: "error"; reason: "unconfigured" | "failed"; values: EnquiryFields };
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+// No spaces, quotes, brackets, commas or semicolons (Resend would reject them).
+const EMAIL_RE = /^[^\s@<>()[\],;:"']+@[^\s@<>()[\],;:"']+\.[^\s@<>()[\],;:"']{2,}$/;
 
 export function readFields(form: FormData): EnquiryFields {
   const get = (k: string) => String(form.get(k) ?? "").trim();

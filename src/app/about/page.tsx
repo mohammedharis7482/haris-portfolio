@@ -54,9 +54,9 @@ export default function AboutPage() {
         <Container className="grid gap-14 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-5">
             <div className="lg:sticky lg:top-28">
-              <div className="relative mx-auto aspect-[4/5] max-w-md overflow-hidden rounded-[2rem] bg-surface-2 lg:max-w-none">
+              <div className="relative mx-auto aspect-[4/5] max-w-md overflow-hidden rounded-[2rem] bg-[#dedad1] lg:max-w-none">
                 <span
-                  className="display pointer-events-none absolute inset-x-0 top-4 select-none text-center text-[clamp(6rem,16vw,12rem)] leading-none text-ink/5"
+                  className="display pointer-events-none absolute inset-x-0 top-4 select-none text-center text-[clamp(6rem,16vw,12rem)] leading-none text-black/[0.06]"
                   aria-hidden
                 >
                   Hello
@@ -143,9 +143,9 @@ export default function AboutPage() {
               </>
             }
           />
-          <div className="mt-16 grid gap-4 md:mt-24 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-16 grid gap-4 md:mt-24 md:grid-cols-2 lg:grid-cols-6">
             {toolGroups.map(({ label: group, blurb, items }, i) => (
-              <Reveal key={group} delay={(i % 3) * 0.08} className="rounded-[1.75rem] border border-line bg-bg p-8 md:p-10">
+              <Reveal key={group} delay={(i % 3) * 0.08} className={`rounded-[1.75rem] border border-line bg-bg p-8 md:p-10 ${i < 3 ? "lg:col-span-2" : "lg:col-span-3"} ${i === 4 ? "md:col-span-2 lg:col-span-3" : ""}`}>
                 <h3 className="display text-[clamp(2.25rem,4vw,3.5rem)]">{group}</h3>
                 <p className="mt-3 text-muted">{blurb}</p>
                 <ul className="mt-8 flex flex-wrap gap-2">

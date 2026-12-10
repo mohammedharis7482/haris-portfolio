@@ -1,5 +1,6 @@
 "use server";
 
+import { headers } from "next/headers";
 import { Resend } from "resend";
 import { site } from "@/data/site";
 import { readFields, validate, type EnquiryState } from "@/lib/enquiry";
@@ -19,20 +20,43 @@ import { readFields, validate, type EnquiryState } from "@/lib/enquiry";
  */
 const MIN_FILL_MS = 3000;
 
+/**
+ * Best-effort per-IP limit (per server instance). For a hard limit, also add a
+ * Vercel Firewall rate-limit rule on POST /contact.
+ */
+const WINDOW_MS = 10 * 60 * 1000;
+const MAX_PER_WINDOW = 5;
+const hits = new Map<string, number[]>();
+function rateLimited(ip: string) {
+  const now = Date.now();
+  const recent = (hits.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
+  recent.push(now);
+  hits.set(ip, recent);
+  if (hits.size > 5000) hits.clear();
+  return recent.length > MAX_PER_WINDOW;
+}
+
 export async function sendEnquiry(_prev: EnquiryState, form: FormData): Promise<EnquiryState> {
   const values = readFields(form);
 
-  // Bots fill the hidden "company" field or submit instantly. Pretend success
-  // so they get no signal, and send nothing. (startedAt is set by JS; it is
-  // empty without JS, so only a present-and-too-fast value is rejected.)
+  // Bots fill the hidden honeypot field: pretend success, send nothing.
+  if (String(form.get("hp_note") ?? "") !== "") return { status: "success" };
+
+  // startedAt is set once when the form first appears (empty without JS).
+  // A too-fast submit gets a real, visible retry message — never a fake success.
   const startedAt = Number(form.get("startedAt"));
-  const tooFast = startedAt > 0 && Date.now() - startedAt < MIN_FILL_MS;
-  if (String(form.get("company") ?? "") !== "" || tooFast) {
-    return { status: "success" };
+  if (startedAt > 0 && Date.now() - startedAt < MIN_FILL_MS) {
+    return { status: "invalid", errors: {}, values, formError: "That was quick! Please wait a moment and send again." };
   }
 
   const errors = validate(values);
   if (Object.keys(errors).length) return { status: "invalid", errors, values };
+
+  // Only real send attempts count toward the limit (typo fixes don't).
+  const ip = ((await headers()).get("x-forwarded-for") ?? "").split(",")[0].trim() || "unknown";
+  if (rateLimited(ip)) {
+    return { status: "invalid", errors: {}, values, formError: "Too many messages in a short time. Please try again in a few minutes, or email me directly." };
+  }
 
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) return { status: "error", reason: "unconfigured", values };

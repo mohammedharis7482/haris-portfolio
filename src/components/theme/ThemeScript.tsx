@@ -7,7 +7,7 @@
  */
 export const THEME_KEY = "theme";
 
-const script = `(function(){document.documentElement.classList.add("js");try{var t=localStorage.getItem("${THEME_KEY}");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)}catch(e){}})()`;
+const script = `(function(){var d=document.documentElement;d.classList.add("js");setTimeout(function(){if(!("hydrated" in d.dataset))d.classList.remove("js")},4000);try{var t=localStorage.getItem("${THEME_KEY}");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)}catch(e){}})()`;
 
 export function ThemeScript() {
   return (

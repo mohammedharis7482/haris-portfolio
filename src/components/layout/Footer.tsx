@@ -88,7 +88,7 @@ export function Footer() {
           <p>
             © {site.copyrightYear} {site.name}. All rights reserved.
           </p>
-          <a href="#main" className="inline-flex items-center gap-2 font-semibold uppercase tracking-[0.14em] hover:text-accent-on-invert">
+          <a href="#main" className="inline-flex min-h-11 items-center gap-2 font-semibold uppercase tracking-[0.14em] hover:text-accent-on-invert">
             Back to top <ArrowUp className="size-4" aria-hidden />
           </a>
         </div>

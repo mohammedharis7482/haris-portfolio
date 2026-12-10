@@ -26,6 +26,7 @@ export function Reveal({
   const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
+    document.documentElement.dataset.hydrated = "";
     const el = ref.current;
     if (!el) return;
     const io = new IntersectionObserver(

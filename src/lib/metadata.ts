@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { site } from "@/data/site";
 
+const OG_VERSION = "2026-12-10";
+
 /**
  * Per-page metadata with a unique title, description, canonical URL and
  * matching Open Graph / Twitter tags. (Next replaces, not merges, the
@@ -16,8 +18,10 @@ export function pageMetadata({
   description: string;
   path: string;
   /**
-   * false: omit `images` entirely so a route-level opengraph-image file is used.
-   * (Even `images: []` or `undefined` would override that file.)
+   * true (default): restate the site share image — a page-level `openGraph`
+   * replaces the inherited one, including the file-based image.
+   * false: omit `images` so a route-level opengraph-image file is used
+   * (even `images: []` or `undefined` would override that file).
    */
   image?: boolean;
 }): Metadata {
@@ -25,7 +29,8 @@ export function pageMetadata({
   // Restated here because a page-level `openGraph` replaces the inherited one,
   // including the file-based image. Resolved against metadataBase.
   const image = {
-    url: "/opengraph-image",
+    // Bump OG_VERSION when the share image changes, so social caches refetch it.
+    url: `/opengraph-image?v=${OG_VERSION}`,
     width: 1200,
     height: 630,
     alt: `${site.name} — ${site.title}`,
@@ -47,7 +52,7 @@ export function pageMetadata({
       card: "summary_large_image",
       title: full,
       description,
-      ...(useSiteImage ? { images: [image.url] } : {}),
+      ...(useSiteImage ? { images: [image.url.replace("/opengraph-image", "/twitter-image")] } : {}),
     },
   };
 }

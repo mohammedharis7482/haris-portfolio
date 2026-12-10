@@ -13,6 +13,7 @@ import { SmoothScroll } from "@/components/providers/SmoothScroll";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { CursorLabel } from "@/components/motion/CursorLabel";
+import { MotionProvider } from "@/components/providers/MotionProvider";
 
 const anton = Anton({
   variable: "--font-anton",
@@ -80,14 +81,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
-        <SmoothScroll />
-        <Header />
-        {/* Page content crossfades between routes; covers morph via named transitions. */}
-        <ViewTransition>
-          <main id="main">{children}</main>
-        </ViewTransition>
-        <CursorLabel />
-        <Footer />
+        <MotionProvider>
+          <SmoothScroll />
+          <Header />
+          {/* Page content crossfades between routes; covers morph via named transitions. */}
+          <ViewTransition>
+            <main id="main">{children}</main>
+          </ViewTransition>
+          <CursorLabel />
+          <Footer />
+        </MotionProvider>
         <Analytics />
         <SpeedInsights />
       </body>

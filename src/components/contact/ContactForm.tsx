@@ -10,7 +10,7 @@ import { cn } from "@/lib/cn";
 const initial: EnquiryState = { status: "idle" };
 
 const inputCls =
-  "w-full border-0 border-b border-line bg-transparent px-0 py-4 text-lg text-ink outline-none transition-colors placeholder:text-muted/70 focus:border-accent aria-invalid:border-red-500";
+  "w-full border-0 border-b border-line bg-transparent px-0 py-4 text-lg text-ink outline-none transition-colors placeholder:text-muted focus:border-accent aria-invalid:border-red-600";
 
 function Field({
   id,
@@ -33,7 +33,7 @@ function Field({
       </label>
       {children}
       {error && (
-        <p id={`${id}-error`} className="mt-2 text-sm font-medium text-red-600 dark:text-red-400">
+        <p id={`${id}-error`} className="mt-2 text-sm font-medium text-red-700 dark:text-red-400">
           {error}
         </p>
       )}
@@ -43,17 +43,25 @@ function Field({
 
 export function ContactForm() {
   const [state, action, pending] = useActionState(sendEnquiry, initial);
-  // Set after mount (directly on the input) so the server HTML has no
-  // time-dependent value.
+  // Time the form first appeared. Kept in a ref so it survives re-keys and
+  // React's post-action form reset (re-written into the hidden input each render).
+  const firstSeen = useRef(0);
   const startedRef = useRef<HTMLInputElement>(null);
+  const formRef = useRef<HTMLFormElement>(null);
   useEffect(() => {
-    if (startedRef.current && !startedRef.current.value) startedRef.current.value = String(Date.now());
+    if (!firstSeen.current) firstSeen.current = Date.now();
+    if (startedRef.current) startedRef.current.value = String(firstSeen.current);
   });
   const statusRef = useRef<HTMLDivElement>(null);
 
   // Move focus to the result so screen-reader and keyboard users hear it.
   useEffect(() => {
     if (state.status === "success" || state.status === "error") statusRef.current?.focus();
+    if (state.status === "invalid") {
+      // Focus the first field with an error (or the form message) so it is announced.
+      const bad = formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]');
+      (bad ?? statusRef.current)?.focus();
+    }
   }, [state]);
 
   if (state.status === "success") {
@@ -82,7 +90,12 @@ export function ContactForm() {
 
   return (
     // Re-key on each result so inputs pick up the returned values.
-    <form key={JSON.stringify(values)} action={action} noValidate className="space-y-10">
+    <form ref={formRef} key={JSON.stringify(values)} action={action} noValidate className="space-y-10">
+      {state.status === "invalid" && state.formError && (
+        <p ref={statusRef as React.RefObject<HTMLParagraphElement>} tabIndex={-1} role="alert" className="rounded-2xl border border-accent/60 bg-accent/10 p-5 font-semibold outline-none">
+          {state.formError}
+        </p>
+      )}
       {state.status === "error" && (
         <div
           ref={statusRef}
@@ -141,7 +154,7 @@ export function ContactForm() {
         </Field>
       </div>
 
-      <fieldset>
+      <fieldset aria-describedby={errors.type ? "type-error" : undefined}>
         <legend className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">
           What&apos;s it about? <span className="font-normal normal-case tracking-normal">(optional)</span>
         </legend>
@@ -161,7 +174,11 @@ export function ContactForm() {
             </label>
           ))}
         </div>
-        {errors.type && <p className="mt-2 text-sm font-medium text-red-600 dark:text-red-400">{errors.type}</p>}
+        {errors.type && (
+          <p id="type-error" className="mt-2 text-sm font-medium text-red-700 dark:text-red-400">
+            {errors.type}
+          </p>
+        )}
       </fieldset>
 
       <Field id="message" label="Message" error={errors.message}>
@@ -180,16 +197,17 @@ export function ContactForm() {
 
       {/* Spam traps: hidden from people, filled by bots. */}
       <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">
-        <label htmlFor="company">Company</label>
-        <input id="company" name="company" tabIndex={-1} autoComplete="off" />
+        <label htmlFor="hp_note">Leave this field empty</label>
+        <input id="hp_note" name="hp_note" tabIndex={-1} autoComplete="off" data-1p-ignore data-lpignore="true" />
       </div>
       <input ref={startedRef} type="hidden" name="startedAt" defaultValue="" />
 
       <div className="flex flex-wrap items-center gap-6">
         <button
           type="submit"
-          disabled={pending}
-          className="group inline-flex h-14 items-center gap-3 rounded-full bg-accent pl-7 pr-2 text-sm font-semibold uppercase tracking-[0.08em] text-accent-ink transition-colors duration-300 hover:bg-ink hover:text-bg disabled:cursor-wait disabled:opacity-70"
+          aria-disabled={pending}
+          onClick={(e) => pending && e.preventDefault()}
+          className="group inline-flex h-14 items-center gap-3 rounded-full bg-accent pl-7 pr-2 text-sm font-semibold uppercase tracking-[0.08em] text-accent-ink transition-colors duration-300 hover:bg-ink hover:text-bg aria-disabled:cursor-wait aria-disabled:opacity-70"
         >
           {pending ? "Sending…" : "Send message"}
           <span className="grid size-10 place-items-center rounded-full bg-current/10 transition-transform duration-300 ease-out-expo group-hover:rotate-45">
