@@ -3,6 +3,7 @@ import { Anton, Inter_Tight } from "next/font/google";
 import "./globals.css";
 import { site } from "@/data/site";
 import { siteUrl } from "@/lib/site-url";
+import { siteNoIndex } from "@/lib/indexing";
 import { ThemeScript } from "@/components/theme/ThemeScript";
 import { SmoothScroll } from "@/components/providers/SmoothScroll";
 import { Header } from "@/components/layout/Header";
@@ -32,6 +33,7 @@ export const metadata: Metadata = {
   authors: [{ name: site.name }],
   creator: site.name,
   alternates: { canonical: "/" },
+  ...(siteNoIndex ? { robots: { index: false, follow: false } } : {}),
   openGraph: {
     type: "website",
     siteName: site.name,
