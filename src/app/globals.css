@@ -1,26 +1,206 @@
 @import "tailwindcss";
 
+/* Dark mode follows [data-theme="dark"] on <html> (set before paint by ThemeScript). */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ---------- Design tokens ---------- */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #f3f1ec;          /* warm paper */
+  --surface: #e9e6df;     /* cards, panels */
+  --surface-2: #dedad1;
+  --ink: #121212;         /* primary text */
+  --muted: #5f5d58;       /* secondary text (AA on --bg) */
+  --line: rgb(18 18 18 / 0.14);
+  --accent: #ff5a1f;      /* signal orange (fills, large marks) */
+  --accent-fg: #c2410c;   /* orange for text on light surfaces (4.6:1 on --bg) */
+  --accent-ink: #121212;  /* text on accent */
+  --invert-bg: #121212;   /* inverted blocks (footer, CTA) */
+  --invert-ink: #f3f1ec;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg: #0f0f0e;
+  --surface: #1a1a18;
+  --surface-2: #242421;
+  --ink: #eeebe4;
+  --muted: #a3a09a;
+  --line: rgb(238 235 228 / 0.14);
+  --accent: #ff6a33;
+  --accent-fg: #ff6a33;
+  --accent-ink: #0f0f0e;
+  --invert-bg: #eeebe4;
+  --invert-ink: #0f0f0e;
+  color-scheme: dark;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-ink: var(--accent-ink);
+  --color-invert-bg: var(--invert-bg);
+  --color-invert-ink: var(--invert-ink);
+
+  --font-display: var(--font-anton), "Impact", "Arial Narrow", sans-serif;
+  --font-sans: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ---------- Base ---------- */
+html {
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Lenis smooth scroll */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+/* ---------- Type helpers ---------- */
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: 0.92;
+  letter-spacing: -0.005em;
+}
+
+/* Fluid display sizes */
+@utility text-mega {
+  font-size: clamp(4rem, 17vw, 17rem);
+}
+@utility text-hero {
+  /* Full-width column below lg, 7/12 column above. */
+  font-size: min(19vw, 8.5rem);
+  @media (width >= 64rem) {
+    font-size: clamp(3rem, 9vw, 8.5rem);
+  }
+}
+@utility text-section {
+  font-size: clamp(2.75rem, 7vw, 6.5rem);
+}
+
+/* ---------- Entrance (CSS-only, so above-the-fold content paints before JS) ---------- */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 32px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@utility animate-rise {
+  animation: rise 1s var(--ease-out-expo) both;
+}
+
+/* ---------- Scroll reveal (see Reveal.tsx) ---------- */
+[data-reveal] {
+  transition:
+    opacity 0.9s var(--ease-out-expo) var(--reveal-delay, 0s),
+    translate 0.9s var(--ease-out-expo) var(--reveal-delay, 0s);
+}
+.js [data-reveal]:not([data-revealed]) {
+  opacity: 0;
+  translate: 0 32px;
+}
+
+/* ---------- Print: always light, no chrome, no animation ---------- */
+@media print {
+  :root,
+  [data-theme="dark"] {
+    --bg: #fff;
+    --surface: #fff;
+    --surface-2: #fff;
+    --ink: #000;
+    --muted: #333;
+    --line: rgb(0 0 0 / 0.2);
+  }
+  header.fixed,
+  footer,
+  .marquee {
+    display: none !important;
+  }
+  [data-reveal],
+  .animate-rise {
+    opacity: 1 !important;
+    translate: none !important;
+    animation: none !important;
+  }
+  .text-mega {
+    font-size: 4rem;
+  }
+  header.border-b {
+    padding-top: 0;
+    padding-bottom: 1.5rem;
+  }
+}
+
+/* ---------- Marquee ---------- */
+@keyframes marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+.marquee-track {
+  animation: marquee var(--marquee-duration, 30s) linear infinite;
+}
+.marquee[data-reverse="true"] .marquee-track {
+  animation-direction: reverse;
+}
+.marquee[data-paused="true"] .marquee-track,
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .animate-rise {
+    animation: none;
+  }
+  .js [data-reveal]:not([data-revealed]) {
+    opacity: 1;
+    translate: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

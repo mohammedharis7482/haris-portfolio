@@ -1,0 +1,427 @@
+/**
+ * Single source of truth for every project.
+ *
+ * Rules for this file:
+ *  - Only verified facts (user-supplied, the CV, or visible in real assets).
+ *  - Anything unknown is NOT written here. It is listed in `missing`, and the
+ *    case study shows an "Information required" marker for it.
+ *  - Never add metrics, research, testimonials, dates or technologies that
+ *    haven't been confirmed.
+ */
+
+export type ProjectKind = "client" | "personal";
+
+export type ProjectImage = {
+  /** Path under /public. */
+  src: string;
+  alt: string;
+  caption?: string;
+  /** CSS object-position when cropped (e.g. "left top" keeps a sidebar). */
+  focus?: string;
+  /** Pixel size. When set on a cover, the case-study hero uses its true proportions instead of 16:9. */
+  width?: number;
+  height?: number;
+};
+
+export type ProjectLink = {
+  label: string;
+  href: string;
+};
+
+/**
+ * Case study content. Every field is optional: leave it out until the real
+ * material exists. Do not fill with generic text.
+ */
+export type CaseStudyContent = {
+  introduction?: string[];
+  context?: string[];
+  challenge?: string[];
+  goals?: string[];
+  approach?: string[];
+  process?: { title: string; text: string }[];
+  /** Information architecture / user flows — shown only when provided. */
+  flows?: ProjectImage[];
+  /** Wireframes — shown only when provided. */
+  wireframes?: ProjectImage[];
+  visualDesign?: string[];
+  outcome?: string[];
+};
+
+export type Project = {
+  slug: string;
+  title: string;
+  kind: ProjectKind;
+  category: string;
+  /** What the work covered, e.g. "UI/UX Design". */
+  scope?: string;
+  /** One-line summary used on cards. */
+  description: string;
+  /** Short overview paragraph for the case study header (verified only). */
+  overview?: string;
+  /** My role, e.g. "UI/UX Design". */
+  role: string;
+  /** Contribution points — only facts from the CV or the user. */
+  contribution: string[];
+  /** Live website and/or Behance case study. */
+  links: ProjectLink[];
+  /** Verified delivery status, if known. */
+  deliveryStatus?: string;
+  cover?: ProjectImage;
+  /** Final interface screens, most important first. */
+  gallery: ProjectImage[];
+  /** Verified information available for this project. */
+  available: string[];
+  /** Information still required before the case study can be written. */
+  missing: string[];
+  /** Only set when verified. */
+  year?: string;
+  caseStudy?: CaseStudyContent;
+};
+
+export const kindLabel: Record<ProjectKind, string> = {
+  client: "Client Project",
+  personal: "Personal Project",
+};
+
+const img = (folder: string, file: string, alt: string, extra?: Partial<ProjectImage>): ProjectImage => ({
+  src: `/images/projects/${folder}/${file}`,
+  alt,
+  ...extra,
+});
+
+/** Items every case study still needs from the author. */
+const NARRATIVE_MISSING = [
+  "Project context and background",
+  "Design challenge",
+  "Goals",
+  "Design process",
+  "Information architecture / user flows (if available)",
+  "Wireframes (if available)",
+  "Visual design notes",
+  "Outcome and delivery status",
+];
+
+const sports = "sports-management";
+const nexa = "nexapos";
+const pf = "propertyflow";
+const bal = "baladna";
+const soft = "softone";
+const ps = "playsphere";
+
+export const projects: Project[] = [
+  {
+    slug: "baladna",
+    title: "Baladna Offer Mart",
+    kind: "client",
+    category: "Mobile Application",
+    scope: "UI/UX Design",
+    description:
+      "Key screens and end-to-end user journeys for an offers and shopping mobile app.",
+    overview:
+      "UI/UX design for the Baladna Offer Mart mobile application, an offers and shopping app presented as “Fresh Groceries. Simple Shopping.”",
+    role: "UI/UX Design",
+    contribution: [
+      "Designed key application screens and end-to-end user journeys.",
+      "Created user flows, wireframes and high-fidelity screens in Figma.",
+      "Prepared the designs for developer handoff.",
+    ],
+    links: [
+      {
+        label: "View on Behance",
+        href: "https://www.behance.net/gallery/245109953/baladna-Mobile-App",
+      },
+    ],
+    cover: img(
+      bal,
+      "baladna-cover.jpg",
+      "Baladna Offer Mart cover: two phones showing a package selection screen with budget tiers and a profile screen, on a red background.",
+      { focus: "50% 45%", width: 2236, height: 1741 },
+    ),
+    gallery: [],
+    caseStudy: {
+      introduction: [
+        "UI/UX design for the Baladna Offer Mart mobile application, an offers and shopping app presented as “Fresh Groceries. Simple Shopping.”",
+        "The cover shows two of the screens: a package selection screen with budget tiers, and a profile screen with orders, coupons, address, wallet, transactions, language and settings.",
+      ],
+    },
+    available: [
+      "Cover image (Behance-style cover artwork)",
+      "Behance case study link",
+      "Role and contribution (CV)",
+    ],
+    missing: [
+      "Behance case study text (the page blocks automated reading; supply it directly)",
+      "Individual interface screens (only the cover composition was supplied)",
+      "Confirmation that the cover's “Branding” tag is accurate; the CV lists UI/UX design only",
+      "Confirmation that the profile name and email shown on the cover are sample data",
+      ...NARRATIVE_MISSING,
+    ],
+  },
+  {
+    slug: "softone-qatar",
+    title: "SoftOne Qatar",
+    kind: "client",
+    category: "Corporate Website",
+    scope: "UI/UX Design & Frontend Development",
+    description:
+      "A redesigned corporate website for a trading and contracting company, designed and built with responsive interfaces.",
+    overview:
+      "A redesigned corporate website for SoftOne, a trading and contracting company based in Doha, Qatar.",
+    role: "UI/UX Design & Frontend Development",
+    contribution: [
+      "Redesigned the corporate website to improve layout, visual presentation and content structure.",
+      "Developed the website frontend, implementing responsive interfaces and core frontend functionality across devices.",
+    ],
+    links: [{ label: "Visit live website", href: "https://softone.qa/" }],
+    deliveryStatus:
+      "Live website: softone.qa. The site is organised into Home, About, Services (seven service pages), Clients, Industries and Contact.",
+    cover: img(
+      soft,
+      "softone-cover.jpg",
+      "SoftOne Qatar home page: a full-width construction photograph with the headline “Building trust. Delivering excellence.”, a navigation bar and two buttons.",
+      { focus: "30% 50%" },
+    ),
+    gallery: [],
+    caseStudy: {
+      context: [
+        "SoftOne is a trading and contracting company based in Doha, Qatar. Its website presents seven service lines: civil works, dental materials, water treatment, PRO services, hospitality services, textiles and materials, and road marking.",
+        "The company serves the healthcare, hospitality, commercial, residential and industrial sectors (source: the live website).",
+      ],
+    },
+    available: [
+      "Live website link",
+      "Cover: capture of the live home page",
+      "Company and site-structure facts from the public website",
+      "Role and contribution (CV)",
+    ],
+    missing: [
+      "Further website captures (inner pages, services, mobile)",
+      "Before/after of the previous website, if you want to show the redesign",
+      "Technologies actually used for the frontend build",
+      ...NARRATIVE_MISSING,
+    ],
+  },
+  {
+    slug: "sports-management",
+    title: "Sports Management Platform",
+    kind: "client",
+    category: "Sports Management",
+    scope: "Website & Admin Dashboard",
+    description:
+      "The public website and admin dashboard for a football academy platform. The dashboard is the focus of this case study.",
+    overview:
+      "A website and management dashboard for GCC Chalissery Football Academy. The admin dashboard covers registrations, tournaments, matches, announcements and the gallery.",
+    role: "UI/UX Design",
+    contribution: [
+      "Designed the public website and management dashboard for a sports academy platform.",
+      "Structured dashboard information architecture and data-heavy screens to support day-to-day academy operations.",
+    ],
+    links: [{ label: "Visit live website", href: "https://gccacademy.in/" }],
+    deliveryStatus: "Live website: gccacademy.in",
+    cover: img(
+      sports,
+      "bracket-cropped.jpeg",
+      "Admin dashboard: a U-13 tournament bracket showing quarter-final, semi-final and final rounds.",
+      { focus: "left top" },
+    ),
+    gallery: [
+      img(sports, "bracket-cropped.jpeg", "Admin dashboard: a U-13 tournament bracket showing quarter-final, semi-final and final rounds.", {
+        caption: "Admin · Tournament bracket",
+        focus: "left top",
+      }),
+      img(sports, "matches-admin-cropped.jpeg", "Admin dashboard: a list of scheduled matches with filters for tournament, category and status.", {
+        caption: "Admin · Matches",
+        focus: "left top",
+      }),
+      img(sports, "registration-cropped.jpeg", "Public website: tournament page with dates, venue, categories and a team registration button.", {
+        caption: "Website · Tournament registration",
+      }),
+      img(sports, "add-players-mobile-cropped.jpeg", "Mobile website: the add players step of team registration.", {
+        caption: "Website · Add players (mobile)",
+      }),
+      img(sports, "site-hero.png", "Public website home page with the academy name, a headline and a team photograph.", {
+        caption: "Website · Home",
+      }),
+      img(sports, "site-gallery.png", "Public website gallery preview with a horizontally scrolling row of photo cards.", {
+        caption: "Website · Gallery",
+      }),
+    ],
+    caseStudy: {
+      context: [
+        "GCC Chalissery Football Academy is a youth football academy in Chalissery, Kerala, India, affiliated with the All India Football Federation (source: the live website).",
+        "The public website covers the academy, team, achievements, tournaments, gallery and contact. Tournaments include fixtures and results, online team entry with age category, squad and documents, and entry tracking by reference code. A separate staff area manages registrations, tournaments, matches, announcements and the gallery.",
+      ],
+    },
+    available: [
+      "Live website link",
+      "6 interface screens: 2 admin dashboard, 2 tournament registration, 2 public website (4 cropped copies without the dev badge)",
+      "Academy and site-structure facts from the public website",
+      "Role and contribution (CV)",
+    ],
+    missing: [
+      "Admin screenshots for Overview, Registrations, Tournaments list, Announcements and Gallery",
+      "Clean re-exports of the four screenshots that show a development badge (cropped copies are used meanwhile)",
+      "Confirmation that team and match data in the admin screenshots is sample data",
+      "Client approval for showing academy and player photographs",
+      ...NARRATIVE_MISSING,
+    ],
+  },
+  {
+    slug: "playsphere",
+    title: "PlaySphere",
+    kind: "personal",
+    category: "Sports Turf Booking Application",
+    description:
+      "A booking experience for finding sports turfs, checking availability and reserving time slots.",
+    overview:
+      "A mobile application for finding and booking sports turfs, designed as a personal project.",
+    role: "UI/UX Design",
+    contribution: [
+      "Designed a booking experience for finding sports turfs, checking availability and reserving time slots.",
+    ],
+    links: [
+      {
+        label: "View on Behance",
+        href: "https://www.behance.net/gallery/241703089/PlaySphere-Turf-Booking-App",
+      },
+    ],
+    deliveryStatus: "Personal, self-initiated project. Not a client deployment.",
+    cover: img(
+      ps,
+      "playsphere-cover-cropped.jpg",
+      "PlaySphere cover: two phones on a green background showing a Special Offers screen with discounted time slots and a Select Location screen.",
+      { focus: "50% 55%" },
+    ),
+    gallery: [],
+    caseStudy: {
+      introduction: [
+        "A mobile application for finding and booking sports turfs, designed as a personal project.",
+        "The cover shows two of the screens: Special Offers, with discounted time slots, and Select Location, with current location, saved addresses and recent locations.",
+      ],
+    },
+    available: [
+      "Cover image (a capture of the Behance page, cropped to remove Behance's bottom bar)",
+      "Behance case study link",
+      "Role and contribution (CV)",
+    ],
+    missing: [
+      "A clean cover export without Behance's browser interface (small buttons still show at the top-left edge)",
+      "Behance case study text (the page blocks automated reading; supply it directly)",
+      "Individual interface screens",
+      ...NARRATIVE_MISSING,
+    ],
+  },
+  {
+    slug: "propertyflow",
+    title: "PropertyFlow AI",
+    kind: "personal",
+    category: "Real Estate Management SaaS",
+    description:
+      "A SaaS dashboard for managing properties, listings and related business workflows.",
+    overview:
+      "A real estate management SaaS designed as a personal project, with a landing page and separate admin, agent and user dashboards.",
+    role: "UI/UX Design",
+    contribution: [
+      "Designed a SaaS dashboard for managing properties, listings and related business workflows.",
+    ],
+    links: [],
+    deliveryStatus: "Personal, self-initiated project. Not a client deployment.",
+    cover: img(pf, "landing.png", "PropertyFlow AI landing page with a headline, call-to-action buttons and a property preview card.", {
+      focus: "left top",
+    }),
+    gallery: [
+      img(pf, "landing.png", "PropertyFlow AI landing page with a headline, call-to-action buttons and a property preview card.", {
+        caption: "Landing page",
+      }),
+      img(pf, "admin-dashboard.png", "Admin dashboard with platform totals, pending approvals and an AI command centre panel.", {
+        caption: "Admin dashboard",
+        focus: "left top",
+      }),
+      img(pf, "agent-dashboard.png", "Agent dashboard with listing totals, a lead pipeline and a recommendations panel.", {
+        caption: "Agent dashboard",
+        focus: "left top",
+      }),
+      img(pf, "user-dashboard.png", "User dashboard with saved properties, inquiries, appointments and AI recommended properties.", {
+        caption: "User dashboard",
+        focus: "left top",
+      }),
+    ],
+    available: [
+      "4 interface screens: landing page plus admin, agent and user dashboards",
+      "Role and contribution (CV)",
+    ],
+    missing: [
+      "Project link (live demo, repository or Behance)",
+      "Whether development was also done by you, and the technologies used",
+      "Confirmation that the figures on the landing page (listings, agents, cities) are placeholder copy",
+      ...NARRATIVE_MISSING,
+    ],
+  },
+  {
+    slug: "nexapos",
+    title: "NexaPOS",
+    kind: "personal",
+    category: "Grocery POS & Business Management Platform",
+    description:
+      "A point-of-sale and business management platform for grocery stores, covering billing and store management screens.",
+    overview:
+      "A point-of-sale and business management platform for grocery stores, designed as a personal project, with dashboard, billing, product, receipt and report screens.",
+    role: "UI/UX Design",
+    contribution: [
+      "Designed a point-of-sale and business management platform for grocery stores, covering billing and store management screens.",
+    ],
+    links: [],
+    deliveryStatus: "Personal, self-initiated project. Not a client deployment.",
+    cover: img(nexa, "dashboard.jpeg", "NexaPOS dashboard showing today's sales, bills, a seven-day sales chart and payment breakdown.", {
+      focus: "left top",
+    }),
+    gallery: [
+      img(nexa, "dashboard.jpeg", "NexaPOS dashboard showing today's sales, bills, a seven-day sales chart and payment breakdown.", {
+        caption: "Dashboard",
+        focus: "left top",
+      }),
+      img(nexa, "billing.jpeg", "NexaPOS billing screen with a product grid on the left and the current bill on the right.", {
+        caption: "Billing",
+        focus: "left top",
+      }),
+      img(nexa, "products.jpeg", "NexaPOS product catalogue table with search, filters, prices and status.", {
+        caption: "Products",
+        focus: "left top",
+      }),
+      img(nexa, "receipt.jpeg", "NexaPOS printable sales receipt with line items, totals and payment details.", {
+        caption: "Receipt",
+        focus: "left top",
+      }),
+      img(nexa, "reports.jpeg", "NexaPOS reports screen with date and category filters, summary figures and a sales by day chart.", {
+        caption: "Reports",
+        focus: "left top",
+      }),
+    ],
+    available: [
+      "5 interface screens: dashboard, billing, products, receipt, reports",
+      "Role and contribution (CV)",
+    ],
+    missing: [
+      "Project link (live demo, repository or Behance)",
+      "Whether development was also done by you, and the technologies used",
+      "Confirmation that the shop name, sales and product data in the screens are sample data",
+      ...NARRATIVE_MISSING,
+    ],
+  },
+];
+
+export function getProject(slug: string) {
+  return projects.find((p) => p.slug === slug);
+}
+
+/** Previous/next in the list, wrapping around at either end. */
+export function getAdjacentProjects(slug: string) {
+  const i = projects.findIndex((p) => p.slug === slug);
+  return {
+    prev: projects[(i - 1 + projects.length) % projects.length],
+    next: projects[(i + 1) % projects.length],
+  };
+}
+
+export const projectLabel = (p: Pick<Project, "category" | "scope">) =>
+  p.scope ? `${p.category} · ${p.scope}` : p.category;

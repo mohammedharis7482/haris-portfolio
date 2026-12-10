@@ -1,0 +1,21 @@
+// Generated from public/images/projects (sips). Regenerate when images change.
+export const imageSizes: Record<string, { width: number; height: number }> = {
+  "/images/projects/baladna/baladna-cover.jpg": { width: 2236, height: 1741 },
+  "/images/projects/nexapos/billing.jpeg": { width: 2560, height: 1475 },
+  "/images/projects/nexapos/dashboard.jpeg": { width: 2560, height: 1471 },
+  "/images/projects/nexapos/products.jpeg": { width: 2560, height: 1471 },
+  "/images/projects/nexapos/receipt.jpeg": { width: 2560, height: 1468 },
+  "/images/projects/nexapos/reports.jpeg": { width: 2560, height: 1469 },
+  "/images/projects/playsphere/playsphere-cover-cropped.jpg": { width: 3063, height: 1655 },
+  "/images/projects/propertyflow/admin-dashboard.png": { width: 3334, height: 1926 },
+  "/images/projects/propertyflow/agent-dashboard.png": { width: 3330, height: 1922 },
+  "/images/projects/propertyflow/landing.png": { width: 3328, height: 1908 },
+  "/images/projects/propertyflow/user-dashboard.png": { width: 3334, height: 1926 },
+  "/images/projects/softone/softone-cover.jpg": { width: 3356, height: 1918 },
+  "/images/projects/sports-management/add-players-mobile-cropped.jpeg": { width: 931, height: 1450 },
+  "/images/projects/sports-management/bracket-cropped.jpeg": { width: 2560, height: 1350 },
+  "/images/projects/sports-management/matches-admin-cropped.jpeg": { width: 2560, height: 1350 },
+  "/images/projects/sports-management/registration-cropped.jpeg": { width: 2560, height: 1380 },
+  "/images/projects/sports-management/site-gallery.png": { width: 3360, height: 1926 },
+  "/images/projects/sports-management/site-hero.png": { width: 3360, height: 1930 },
+};

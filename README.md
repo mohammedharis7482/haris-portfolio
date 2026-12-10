@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Mohammed Haris — Portfolio
 
-## Getting Started
+Personal portfolio of Mohammed Haris, UI/UX Designer & Frontend Developer.
+Next.js 16 (App Router) · Tailwind CSS 4 · Lenis · Motion · Resend.
 
-First, run the development server:
+## Run locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # then fill in RESEND_API_KEY
+npm run dev                  # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Checks: `npm run typecheck`, `npm run lint`, `npm run build`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Editing content
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+All copy lives in `src/data/` — pages read from it, so you rarely need to touch components.
 
-## Learn More
+| File | What it holds |
+|---|---|
+| `site.ts` | Name, title, email, phone, socials, hero text, CV path |
+| `projects.ts` | Every project and case study (only verified facts) |
+| `experience.ts` | Jobs, dates and resume bullet points |
+| `profile.ts` | Profile summary, approach steps, tools, education, languages |
+| `capabilities.ts` | "How I can help" areas |
+| `faq.ts` | Home page FAQ |
+| `image-sizes.ts` | Generated image dimensions — regenerate when adding project images |
 
-To learn more about Next.js, take a look at the following resources:
+Case-study sections without content are hidden in production. Run `npm run dev` to see
+dashed "Information required" markers for what's still missing.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Images go in `public/images/projects/<slug>/`, the CV in `public/cv/`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Contact form
 
-## Deploy on Vercel
+The form posts to a Server Action (`src/app/contact/actions.ts`) that sends through Resend.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| Variable | Purpose |
+|---|---|
+| `RESEND_API_KEY` | Required. Without it the form offers an "open in email app" fallback. |
+| `CONTACT_TO_EMAIL` | Inbox for enquiries (defaults to the email in `site.ts`). |
+| `CONTACT_FROM_EMAIL` | Sender on a Resend-verified domain. Until then `onboarding@resend.dev` is used, which only delivers to the Resend account's own email. |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Spam protection: a hidden honeypot field and a minimum fill time.
+
+## Design system
+
+Tokens are CSS variables in `src/app/globals.css` (light + dark via `data-theme` on `<html>`):
+`bg`, `surface`, `ink`, `muted`, `line`, `accent` (fills), `accent-fg` (orange text — use this,
+not `text-accent`, on light backgrounds for contrast). Display font: Anton; body: Inter Tight.
+
+Shared pieces are in `src/components/ui/` (`Button`, `SectionHeading`, `Marquee`, `Reveal`, `PageHero`).

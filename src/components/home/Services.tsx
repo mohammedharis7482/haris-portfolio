@@ -1,0 +1,55 @@
+import { capabilities } from "@/data/capabilities";
+import { Container, SectionHeading } from "@/components/ui/primitives";
+import { Reveal } from "@/components/ui/Reveal";
+
+const blurbs: Record<string, string> = {
+  "UX Design": "Structuring flows and content so products are easy to understand and move through.",
+  "UI Design": "Clear hierarchy, consistent components and readable, responsive interfaces.",
+  "Product Design": "End-to-end design for mobile apps, dashboards and SaaS platforms.",
+  "Frontend Development": "Turning designs into responsive, working interfaces in code.",
+};
+
+export function Services() {
+  return (
+    <section aria-labelledby="services-title" className="bg-surface py-24 md:py-36">
+      <Container>
+        <SectionHeading
+          id="services-title"
+          index="03"
+          label="Capabilities"
+          title={
+            <>
+              How I can
+              <br />
+              help you
+            </>
+          }
+        />
+        <ol className="mt-16 border-t border-line md:mt-24">
+          {capabilities.map((c, i) => (
+            <li key={c.title} className="group border-b border-line">
+              <Reveal className="grid gap-6 py-10 md:grid-cols-12 md:items-start md:py-12">
+                <span className="text-sm font-semibold tabular-nums text-muted md:col-span-1 md:pt-3">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <div className="md:col-span-6">
+                  <h3 className="display text-[clamp(2.25rem,4.5vw,4rem)] transition-[color,transform] duration-500 ease-out-expo group-hover:translate-x-2 group-hover:text-accent-fg">
+                    {c.title}
+                  </h3>
+                  <p className="mt-3 max-w-md text-muted">{blurbs[c.title]}</p>
+                </div>
+                <ul className="flex flex-wrap gap-2 md:col-span-5 md:justify-end md:pt-3">
+                  {c.items.map((item) => (
+                    <li key={item} className="rounded-full border border-line bg-bg px-4 py-2 text-sm">
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
+            </li>
+          ))}
+        </ol>
+      </Container>
+    </section>
+  );
+}
