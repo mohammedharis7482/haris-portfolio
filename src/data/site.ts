@@ -12,7 +12,12 @@ export const site = {
   hero: "Designing digital experiences that are simple, useful and intuitive.",
   intro:
     "I'm Mohammed Haris, a UI/UX Designer and Full-Stack Developer. I take digital products from idea to launch: designing the experience, building the frontend, backend and mobile app, and deploying it.",
-  /** CV served from /public/cv — see CvButton for the fallback when missing. */
+  /**
+   * Public portfolio address printed on the CV. Update when the site moves to
+   * its final domain, then regenerate the CV with `npm run cv`.
+   */
+  portfolioUrl: "https://haris-portfolio-liart.vercel.app",
+  /** CV PDF in /public/cv, generated from /resume/print by `npm run cv`. */
   cv: { href: "/cv/Mohammed-Haris-CV.pdf", file: "cv/Mohammed-Haris-CV.pdf" },
 } as const;
 

@@ -58,7 +58,19 @@ All copy lives in `src/data/` — pages read from it, so you rarely need to touc
 Case-study sections without content are hidden in production. Run `npm run dev` to see
 dashed "Information required" markers for what's still missing.
 
-Images go in `public/images/projects/<slug>/`, the CV in `public/cv/`.
+Images go in `public/images/projects/<slug>/`.
+
+### CV PDF
+
+`public/cv/Mohammed-Haris-CV.pdf` is generated from the print-only page `/resume/print`, which
+uses the same data files, so the CV always matches the site. After changing content:
+
+```bash
+npm run build && npm run start   # terminal 1
+npm run cv                       # terminal 2 (uses your installed Chrome)
+```
+
+Update `portfolioUrl` in `src/data/site.ts` when the site moves to its final domain, then regenerate.
 
 ## Contact form
 
