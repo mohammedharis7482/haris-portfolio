@@ -10,7 +10,7 @@ import { CopyEmail } from "@/components/contact/CopyEmail";
 export const metadata = pageMetadata({
   title: "Contact",
   description:
-    "Get in touch with Mohammed Haris, UI/UX Designer & Frontend Developer based in Qatar, about a project, role or collaboration.",
+    "Get in touch with Mohammed Haris, UI/UX Designer & Full-Stack Developer based in Qatar, about a project, role or collaboration.",
   path: "/contact",
 });
 

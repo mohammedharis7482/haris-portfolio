@@ -11,13 +11,14 @@ export type Experience = {
 export const experience: Experience[] = [
   {
     company: "Helpdesk Qatar",
-    role: "UI/UX Designer & Frontend Developer",
+    role: "UI/UX Designer & Full-Stack Developer",
     meta: "Remote · Freelance",
     period: "Dec 2025 – Present",
     highlights: [
       "Design user interfaces for websites, mobile applications and business dashboards for clients across retail, corporate and sports sectors.",
       "Translate client requirements into user flows, wireframes and high-fidelity interactive prototypes in Figma.",
-      "Prepare implementation-ready files and specifications for developer handoff, and build frontend interfaces where design-to-code delivery is needed.",
+      "Develop web and mobile applications end to end, covering frontend, backend and deployment, including Android builds.",
+      "Prepare implementation-ready files and specifications for developer handoff.",
     ],
   },
   {

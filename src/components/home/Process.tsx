@@ -12,9 +12,9 @@ export function Process({ index = "04" }: { index?: string }) {
           label="Process"
           title={
             <>
-              My design
+              How I
               <br />
-              approach
+              work
             </>
           }
         />

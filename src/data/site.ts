@@ -1,6 +1,6 @@
 export const site = {
   name: "Mohammed Haris",
-  title: "UI/UX Designer & Frontend Developer",
+  title: "UI/UX Designer & Full-Stack Developer",
   copyrightYear: 2026,
   location: "Based in Qatar",
   origin: "Originally from Kerala, India",
@@ -8,10 +8,10 @@ export const site = {
   phone: "+974 71936885",
   phoneHref: "tel:+97471936885",
   description:
-    "Mohammed Haris is a UI/UX Designer based in Qatar, designing websites, mobile applications and business platforms.",
+    "Mohammed Haris is a UI/UX Designer and Full-Stack Developer based in Qatar, designing and building websites, mobile apps and business platforms from idea to launch.",
   hero: "Designing digital experiences that are simple, useful and intuitive.",
   intro:
-    "I'm Mohammed Haris, a UI/UX Designer creating thoughtful digital experiences across websites, mobile applications and business platforms, with a strong understanding of frontend development.",
+    "I'm Mohammed Haris, a UI/UX Designer and Full-Stack Developer. I take digital products from idea to launch: designing the experience, building the frontend, backend and mobile app, and deploying it.",
   /** CV served from /public/cv — see CvButton for the fallback when missing. */
   cv: { href: "/cv/Mohammed-Haris-CV.pdf", file: "cv/Mohammed-Haris-CV.pdf" },
 } as const;

@@ -1,5 +1,6 @@
 import { Hero } from "@/components/home/Hero";
 import { AboutIntro } from "@/components/home/AboutIntro";
+import { IdeaToLaunch } from "@/components/home/IdeaToLaunch";
 import { SelectedWork } from "@/components/home/SelectedWork";
 import { Services } from "@/components/home/Services";
 import { Process } from "@/components/home/Process";
@@ -12,6 +13,7 @@ export default function HomePage() {
     <>
       <Hero />
       <AboutIntro />
+      <IdeaToLaunch />
       <SelectedWork />
       <Services />
       <Process />

@@ -116,16 +116,16 @@ export const projects: Project[] = [
     title: "Baladna Offer Mart",
     kind: "client",
     category: "Mobile Application",
-    scope: "UI/UX Design & App Development",
+    scope: "UI/UX Design & Full-Stack Development",
     description:
-      "A supermarket offers app for Qatar, designed and built end to end, from user journeys and screens to a working Android app.",
+      "A supermarket offers app for Qatar, designed and built end to end: user journeys and screens, the mobile app and its backend, delivered as an Android app.",
     overview:
       "Baladna Offer Mart brings a neighbourhood supermarket into an app: daily offers from the nearest branch in Qatar, with delivery or pickup, in English and Arabic.",
-    role: "UI/UX Design & Development",
+    role: "UI/UX Design & Full-Stack Development",
     contribution: [
       "Designed the key screens and end-to-end user journeys, from browsing offers to checkout.",
       "Created user flows, wireframes and high-fidelity screens in Figma.",
-      "Built the Android application from the designs and delivered it as an APK.",
+      "Developed the mobile app and its backend from the designs, and delivered the Android build as an APK.",
     ],
     links: [
       { label: "Visit app website", href: "https://baladnaapp.com/" },
@@ -165,7 +165,7 @@ export const projects: Project[] = [
     caseStudy: {
       introduction: [
         "Baladna Offer Mart brings a neighbourhood supermarket into an app. Shoppers in Qatar see the daily offers from their nearest branch, then choose delivery or pickup and pay by cash or card.",
-        "I designed the experience and built the Android app. The app works in English and Arabic, with a right-to-left layout for Arabic.",
+        "I designed the experience and built the product end to end: the mobile app, its backend and the Android release. The app works in English and Arabic, with a right-to-left layout for Arabic.",
       ],
       features: [
         { title: "Offer Zone", text: "Daily discounts from the selected branch up front, with filters by discount level and coupon codes." },
@@ -180,10 +180,10 @@ export const projects: Project[] = [
       "Six final app screens (from baladnaapp.com)",
       "Cover composed from the app screens",
       "Feature list and status from the app website",
-      "Role: design and Android development (confirmed by you)",
+      "Role: design and full-stack development, including backend and Android build (confirmed by you)",
     ],
     missing: [
-      "Technologies used to build the app (e.g. Flutter, React Native, Kotlin)",
+      "Technologies used for the app and its backend (e.g. Expo / React Native, Django)",
       "Whether the APK is publicly downloadable, and a link if so",
       "Whether you also built the baladnaapp.com website",
       "Confirmation that product names and prices in the screens are sample data (the app website says they may differ)",
@@ -239,15 +239,16 @@ export const projects: Project[] = [
     title: "Sports Management Platform",
     kind: "client",
     category: "Sports Management",
-    scope: "Website & Admin Dashboard",
+    scope: "Website, Admin Dashboard & Backend",
     description:
-      "The public website and admin dashboard for a football academy platform. The dashboard is the focus of this case study.",
+      "The public website, admin dashboard and backend for a football academy platform, designed and built end to end. The dashboard is the focus of this case study.",
     overview:
       "A website and management dashboard for GCC Chalissery Football Academy. The admin dashboard covers registrations, tournaments, matches, announcements and the gallery.",
-    role: "UI/UX Design",
+    role: "UI/UX Design & Full-Stack Development",
     contribution: [
       "Designed the public website and management dashboard for a sports academy platform.",
       "Structured dashboard information architecture and data-heavy screens to support day-to-day academy operations.",
+      "Developed the platform end to end: the public website, the admin dashboard and the backend behind registrations, tournaments, matches, announcements and the gallery.",
     ],
     links: [{ label: "Visit live website", href: "https://gccacademy.in/" }],
     deliveryStatus: "Live website: gccacademy.in",
@@ -289,9 +290,10 @@ export const projects: Project[] = [
       "Live website link",
       "6 interface screens: 2 admin dashboard, 2 tournament registration, 2 public website (4 cropped copies without the dev badge)",
       "Academy and site-structure facts from the public website",
-      "Role and contribution (CV)",
+      "Role and contribution (CV), plus full-stack development (confirmed by you)",
     ],
     missing: [
+      "Technologies used for the website, dashboard and backend (e.g. Next.js, Django)",
       "Admin screenshots for Overview, Registrations, Tournaments list, Announcements and Gallery",
       "Clean re-exports of the four screenshots that show a development badge (cropped copies are used meanwhile)",
       "Confirmation that team and match data in the admin screenshots is sample data",

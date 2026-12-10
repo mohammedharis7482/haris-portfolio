@@ -6,11 +6,11 @@ import { Container, Button } from "@/components/ui/primitives";
 import { Marquee } from "@/components/ui/Marquee";
 import portrait from "../../../public/images/profile/haris-cutout.webp";
 
-const roles = ["UI/UX Designer", "Product Designer", "Frontend Developer", "Design Systems"];
+const roles = ["UI/UX Designer", "Full-Stack Developer", "Mobile Apps", "Design → Develop → Deploy"];
 
 /** Circular rotating badge drawn with an SVG textPath. */
 function RoleBadge() {
-  const text = "UI/UX Designer • Frontend Developer • ";
+  const text = "UI/UX Designer • Full-Stack Developer • ";
   return (
     <div className="absolute left-3 top-3 size-28 rounded-full bg-bg p-2 shadow-sm sm:-left-6 sm:top-8 sm:size-32 md:-left-10 md:size-36" aria-hidden>
       <svg viewBox="0 0 100 100" className="size-full animate-[spin_18s_linear_infinite] motion-reduce:animate-none">

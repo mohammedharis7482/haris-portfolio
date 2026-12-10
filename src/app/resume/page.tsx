@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { pageMetadata } from "@/lib/metadata";
 import { site, socials } from "@/data/site";
 import { experience } from "@/data/experience";
-import { areasOfWork, education, languages, profileSummary, tools } from "@/data/profile";
+import { areasOfWork, education, languages, profileSummary, toolGroups } from "@/data/profile";
 import { Container, Button, SectionLabel } from "@/components/ui/primitives";
 import { PageHero } from "@/components/ui/PageHero";
 import { Reveal } from "@/components/ui/Reveal";
@@ -11,7 +11,7 @@ import { PrintButton } from "@/components/ui/PrintButton";
 export const metadata = pageMetadata({
   title: "Resume",
   description:
-    "Resume of Mohammed Haris, UI/UX Designer & Frontend Developer: professional experience, skills, design tools, development technologies and education.",
+    "Resume of Mohammed Haris, UI/UX Designer & Full-Stack Developer: experience, skills, design and development tools, and education.",
   path: "/resume",
 });
 
@@ -87,12 +87,11 @@ export default function ResumePage() {
             <Block title="Skills">
               <Pills items={areasOfWork} />
             </Block>
-            <Block title="Design tools">
-              <Pills items={tools.design} />
-            </Block>
-            <Block title="Development">
-              <Pills items={tools.development} />
-            </Block>
+            {toolGroups.map((g) => (
+              <Block key={g.label} title={g.label}>
+                <Pills items={g.items} />
+              </Block>
+            ))}
             <Block title="Education">
               {education.map((e) => (
                 <div key={e.degree}>

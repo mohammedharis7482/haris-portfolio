@@ -7,7 +7,7 @@ import { Reveal } from "@/components/ui/Reveal";
 const stats = [
   { value: String(projects.length).padStart(2, "0"), label: "Selected projects" },
   { value: String(experience.length).padStart(2, "0"), label: "Professional roles" },
-  { value: "2025", label: "Designing professionally since" },
+  { value: "2025", label: "Designing & building since" },
 ];
 
 export function AboutIntro() {
@@ -23,13 +23,10 @@ export function AboutIntro() {
               About me
             </h2>
             <p className="text-[clamp(1.6rem,3.4vw,3rem)] font-medium leading-[1.15] tracking-tight">
-              I&apos;m a UI/UX Designer based in Qatar, creating{" "}
-              <span className="text-muted">clear, usable and thoughtful</span> digital experiences across websites,
-              mobile applications and business platforms.{" "}
-              <span className="text-muted">
-                With a background in frontend development, I understand how design decisions turn into working
-                interfaces.
-              </span>
+              I&apos;m a UI/UX Designer and Full-Stack Developer based in Qatar. I design{" "}
+              <span className="text-muted">clear, usable and thoughtful</span> digital products, then build them, from
+              frontend and backend to mobile apps,{" "}
+              <span className="text-muted">and take them all the way to launch.</span>
             </p>
           </Reveal>
 
@@ -39,7 +36,7 @@ export function AboutIntro() {
                 More about me
               </Button>
               <p className="max-w-sm text-sm text-muted">
-                I value usability, visual hierarchy, consistency and attention to detail.
+                Design, development and deployment under one roof, so nothing gets lost in handoff.
               </p>
             </div>
           </Reveal>

@@ -3,10 +3,11 @@ import { Container, SectionHeading } from "@/components/ui/primitives";
 import { Reveal } from "@/components/ui/Reveal";
 
 const blurbs: Record<string, string> = {
-  "UX Design": "Structuring flows and content so products are easy to understand and move through.",
-  "UI Design": "Clear hierarchy, consistent components and readable, responsive interfaces.",
+  "UI/UX Design": "Flows, structure and clear interfaces that are easy to understand and use.",
   "Product Design": "End-to-end design for mobile apps, dashboards and SaaS platforms.",
-  "Frontend Development": "Turning designs into responsive, working interfaces in code.",
+  "Full-Stack Development": "Frontend and backend: React and Next.js interfaces on Python and Django.",
+  "Mobile Apps": "Cross-platform apps with Expo and React Native, shipped as Android builds.",
+  "Deployment & Workflow": "Git-based workflows, the command line and releases to production.",
 };
 
 export function Services() {

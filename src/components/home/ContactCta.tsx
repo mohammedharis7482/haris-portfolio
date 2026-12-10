@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { tools } from "@/data/profile";
+import { allTools } from "@/data/profile";
 import { Marquee } from "@/components/ui/Marquee";
 
-const toolList = [...tools.design, ...tools.development];
+const toolList = allTools;
 
 /** Tools strip followed by a large accent call-to-action band. */
 export function ContactCta({ showTools = true }: { showTools?: boolean }) {

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { pageMetadata } from "@/lib/metadata";
 import { site } from "@/data/site";
-import { areasOfWork, education, languages, tools } from "@/data/profile";
+import { areasOfWork, education, languages, toolGroups } from "@/data/profile";
 import { Container, Button, SectionHeading, SectionLabel } from "@/components/ui/primitives";
 import { PageHero } from "@/components/ui/PageHero";
 import { Reveal } from "@/components/ui/Reveal";
@@ -14,7 +14,7 @@ import portrait from "../../../public/images/profile/haris-cutout.webp";
 export const metadata = pageMetadata({
   title: "About",
   description:
-    "Mohammed Haris is a UI/UX Designer based in Qatar, originally from Kerala, India, designing mobile applications, websites and business platforms with a frontend developer's perspective.",
+    "Mohammed Haris is a UI/UX Designer based in Qatar, originally from Kerala, India, designing and building websites, mobile apps and business platforms as a UI/UX Designer and Full-Stack Developer.",
   path: "/about",
 });
 
@@ -43,8 +43,8 @@ export default function AboutPage() {
           </p>
         }
       >
-        I&apos;m Mohammed Haris, a UI/UX Designer who enjoys designing digital experiences that make complex tasks feel
-        simple.
+        I&apos;m Mohammed Haris, a UI/UX Designer and Full-Stack Developer who enjoys designing and building digital
+        products that make complex tasks feel simple.
       </PageHero>
 
       {/* Story */}
@@ -85,9 +85,9 @@ export default function AboutPage() {
             </Reveal>
             <Reveal delay={0.05}>
               <p className="mt-8 max-w-2xl text-lg leading-relaxed text-muted">
-                My understanding of frontend development helps me work beyond static designs and consider how
-                interfaces are actually built and experienced. That means designs that are ready for developers, and
-                where it helps, I build the frontend myself.
+                I&apos;m also a full-stack developer, so I don&apos;t stop at static designs. I build the frontend in React
+                and Next.js, the backend in Python and Django, and mobile apps with Expo and React Native. Then I take
+                the product through Git workflows to deployment, so the design that gets approved is the product that ships.
               </p>
             </Reveal>
 
@@ -141,14 +141,9 @@ export default function AboutPage() {
               </>
             }
           />
-          <div className="mt-16 grid gap-4 md:mt-24 md:grid-cols-2">
-            {(
-              [
-                ["Design", "For research, flows, UI and visual communication.", tools.design],
-                ["Development", "For turning designs into responsive, working interfaces.", tools.development],
-              ] as const
-            ).map(([group, blurb, items], i) => (
-              <Reveal key={group} delay={i * 0.08} className="rounded-[1.75rem] border border-line bg-bg p-8 md:p-10">
+          <div className="mt-16 grid gap-4 md:mt-24 md:grid-cols-2 lg:grid-cols-3">
+            {toolGroups.map(({ label: group, blurb, items }, i) => (
+              <Reveal key={group} delay={(i % 3) * 0.08} className="rounded-[1.75rem] border border-line bg-bg p-8 md:p-10">
                 <h3 className="display text-[clamp(2.25rem,4vw,3.5rem)]">{group}</h3>
                 <p className="mt-3 text-muted">{blurb}</p>
                 <ul className="mt-8 flex flex-wrap gap-2">

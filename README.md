@@ -1,6 +1,6 @@
 # Mohammed Haris — Portfolio
 
-Personal portfolio of Mohammed Haris, UI/UX Designer & Frontend Developer based in Qatar.
+Personal portfolio of Mohammed Haris, UI/UX Designer & Full-Stack Developer based in Qatar.
 
 **Live site → [haris-portfolio-liart.vercel.app](https://haris-portfolio-liart.vercel.app)**
 
