@@ -20,6 +20,7 @@ export const imageSizes: Record<string, { width: number; height: number }> = {
   "/images/projects/softone/softone-cover.jpg": { width: 3356, height: 1918 },
   "/images/projects/sports-management/add-players-mobile-cropped.jpeg": { width: 931, height: 1450 },
   "/images/projects/sports-management/bracket-cropped.jpeg": { width: 2560, height: 1350 },
+  "/images/projects/sports-management/dashboard-overview.png": { width: 3360, height: 1924 },
   "/images/projects/sports-management/matches-admin-cropped.jpeg": { width: 2560, height: 1350 },
   "/images/projects/sports-management/registration-cropped.jpeg": { width: 2560, height: 1380 },
   "/images/projects/sports-management/site-gallery.png": { width: 3360, height: 1926 },

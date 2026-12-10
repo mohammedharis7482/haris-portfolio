@@ -254,9 +254,9 @@ export const projects: Project[] = [
     deliveryStatus: "Live website: gccacademy.in",
     cover: img(
       sports,
-      "bracket-cropped.jpeg",
-      "Admin dashboard: a U-13 tournament bracket showing quarter-final, semi-final and final rounds.",
-      { focus: "left top" },
+      "dashboard-overview.png",
+      "Admin dashboard Overview: counts for tournaments, open registrations, pending verifications and upcoming matches, a recent activity feed of team entries, and quick actions.",
+      { focus: "left top", width: 3360, height: 1924 },
     ),
     gallery: [
       img(sports, "bracket-cropped.jpeg", "Admin dashboard: a U-13 tournament bracket showing quarter-final, semi-final and final rounds.", {
@@ -294,9 +294,9 @@ export const projects: Project[] = [
     ],
     missing: [
       "Technologies used for the website, dashboard and backend (e.g. Next.js, Django)",
-      "Admin screenshots for Overview, Registrations, Tournaments list, Announcements and Gallery",
+      "Admin screenshots for Registrations, Tournaments list, Announcements and Gallery",
       "Clean re-exports of the four screenshots that show a development badge (cropped copies are used meanwhile)",
-      "Confirmation that team and match data in the admin screenshots is sample data",
+      "Confirmation that team, registration and match data in the admin screenshots (including the Overview) can be shown publicly",
       "Client approval for showing academy and player photographs",
       ...NARRATIVE_MISSING,
     ],
