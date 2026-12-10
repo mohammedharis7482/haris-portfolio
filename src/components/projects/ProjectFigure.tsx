@@ -15,6 +15,7 @@ export function ProjectFigure({
   priority,
   className,
   frame = true,
+  natural = false,
 }: {
   image: ProjectImage;
   sizes: string;
@@ -22,9 +23,11 @@ export function ProjectFigure({
   className?: string;
   /** Surface-coloured frame behind the image. */
   frame?: boolean;
+  /** Always render at natural proportions (no landscape frame for portrait images). */
+  natural?: boolean;
 }) {
   const dims = imageSizes[image.src] ?? (image.width && image.height ? { width: image.width, height: image.height } : null);
-  const portrait = dims ? dims.height > dims.width : false;
+  const portrait = !natural && (dims ? dims.height > dims.width : false);
 
   return (
     <figure className={className}>

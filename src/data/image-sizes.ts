@@ -1,6 +1,12 @@
 // Generated from public/images/projects (sips). Regenerate when images change.
 export const imageSizes: Record<string, { width: number; height: number }> = {
-  "/images/projects/baladna/baladna-cover.jpg": { width: 2236, height: 1741 },
+  "/images/projects/baladna/baladna-app-cover.jpg": { width: 2400, height: 1500 },
+  "/images/projects/baladna/screen-cart.webp": { width: 782, height: 1598 },
+  "/images/projects/baladna/screen-categories.webp": { width: 782, height: 1598 },
+  "/images/projects/baladna/screen-home.webp": { width: 782, height: 1598 },
+  "/images/projects/baladna/screen-home2.webp": { width: 782, height: 1598 },
+  "/images/projects/baladna/screen-offers.webp": { width: 782, height: 1598 },
+  "/images/projects/baladna/screen-vacation.webp": { width: 782, height: 1598 },
   "/images/projects/nexapos/billing.jpeg": { width: 2560, height: 1475 },
   "/images/projects/nexapos/dashboard.jpeg": { width: 2560, height: 1471 },
   "/images/projects/nexapos/products.jpeg": { width: 2560, height: 1471 },

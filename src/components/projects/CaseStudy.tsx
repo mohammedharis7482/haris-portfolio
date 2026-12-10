@@ -6,6 +6,7 @@ import { kindLabel, type Project, type ProjectImage } from "@/data/projects";
 import { Container, Button, SectionLabel } from "@/components/ui/primitives";
 import { Reveal } from "@/components/ui/Reveal";
 import { ProjectFigure } from "./ProjectFigure";
+import { imageSizes } from "@/data/image-sizes";
 import { cn } from "@/lib/cn";
 
 /**
@@ -26,6 +27,23 @@ const Paragraphs = ({ items }: { items: readonly string[] }) => (
 );
 
 function Gallery({ items }: { items: ProjectImage[] }) {
+  const portrait = (img: ProjectImage) => {
+    const d = imageSizes[img.src];
+    return d ? d.height > d.width : false;
+  };
+  // Phone screens: show them side by side at natural size instead of framing
+  // each one in a wide box.
+  if (items.length > 1 && items.every(portrait)) {
+    return (
+      <div className="grid grid-cols-2 gap-x-4 gap-y-10 sm:grid-cols-3 sm:gap-x-6">
+        {items.map((img, i) => (
+          <Reveal key={img.src} delay={(i % 3) * 0.06}>
+            <ProjectFigure image={img} natural sizes="(min-width: 1024px) 20vw, (min-width: 640px) 30vw, 50vw" />
+          </Reveal>
+        ))}
+      </div>
+    );
+  }
   return (
     <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2">
       {items.map((img, i) => {
@@ -40,6 +58,20 @@ function Gallery({ items }: { items: ProjectImage[] }) {
         );
       })}
     </div>
+  );
+}
+
+function Features({ items }: { items: { title: string; text: string }[] }) {
+  return (
+    <ul className="grid gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-2">
+      {items.map((f, i) => (
+        <li key={f.title} className="bg-bg p-6 md:p-8">
+          <span className="text-sm font-semibold tabular-nums text-accent-fg">{String(i + 1).padStart(2, "0")}</span>
+          <h3 className="mt-3 text-xl font-semibold">{f.title}</h3>
+          <p className="mt-2 leading-relaxed text-muted">{f.text}</p>
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -125,6 +157,7 @@ export function CaseStudy({ project, next }: { project: Project; next: Project }
       content: cs.introduction ? <Paragraphs items={cs.introduction} /> : overview ? <Paragraphs items={[overview]} /> : null,
       need: `A written overview of ${title}.`,
     },
+    { id: "features", title: "Key features", content: cs.features ? <Features items={cs.features} /> : null, optional: true },
     {
       id: "context", title: "Context",
       content: cs.context ? <Paragraphs items={cs.context} /> : null,

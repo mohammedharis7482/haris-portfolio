@@ -44,6 +44,8 @@ export type CaseStudyContent = {
   /** Wireframes — shown only when provided. */
   wireframes?: ProjectImage[];
   visualDesign?: string[];
+  /** Key product features, shown as a grid. */
+  features?: { title: string; text: string }[];
   outcome?: string[];
 };
 
@@ -114,47 +116,78 @@ export const projects: Project[] = [
     title: "Baladna Offer Mart",
     kind: "client",
     category: "Mobile Application",
-    scope: "UI/UX Design",
+    scope: "UI/UX Design & App Development",
     description:
-      "Key screens and end-to-end user journeys for an offers and shopping mobile app.",
+      "A supermarket offers app for Qatar, designed and built end to end, from user journeys and screens to a working Android app.",
     overview:
-      "UI/UX design for the Baladna Offer Mart mobile application, an offers and shopping app presented as “Fresh Groceries. Simple Shopping.”",
-    role: "UI/UX Design",
+      "Baladna Offer Mart brings a neighbourhood supermarket into an app: daily offers from the nearest branch in Qatar, with delivery or pickup, in English and Arabic.",
+    role: "UI/UX Design & Development",
     contribution: [
-      "Designed key application screens and end-to-end user journeys.",
+      "Designed the key screens and end-to-end user journeys, from browsing offers to checkout.",
       "Created user flows, wireframes and high-fidelity screens in Figma.",
-      "Prepared the designs for developer handoff.",
+      "Built the Android application from the designs and delivered it as an APK.",
     ],
     links: [
+      { label: "Visit app website", href: "https://baladnaapp.com/" },
       {
-        label: "View on Behance",
+        label: "Earlier design on Behance",
         href: "https://www.behance.net/gallery/245109953/baladna-Mobile-App",
       },
     ],
+    deliveryStatus:
+      "Built and delivered as an Android APK. The app's website, baladnaapp.com, lists App Store and Google Play releases as coming soon.",
     cover: img(
       bal,
-      "baladna-cover.jpg",
-      "Baladna Offer Mart cover: two phones showing a package selection screen with budget tiers and a profile screen, on a red background.",
-      { focus: "50% 45%", width: 2236, height: 1741 },
+      "baladna-app-cover.jpg",
+      "Three phones on a red background showing the Baladna Offer Mart app: the Offers screen, the Home screen and the Vacation Box package picker.",
+      { width: 2400, height: 1500 },
     ),
-    gallery: [],
+    gallery: [
+      img(bal, "screen-home.webp", "Home screen with branch selector, product search with barcode scanner, category shortcuts, a promotional banner and Daily Deals.", {
+        caption: "Home",
+      }),
+      img(bal, "screen-offers.webp", "Offers screen: the Offer Zone banner with up to 34% off, discount filters and a grid of discounted products.", {
+        caption: "Offer Zone",
+      }),
+      img(bal, "screen-categories.webp", "Categories screen with a vertical category rail, filter chips and a product grid with add-to-cart buttons.", {
+        caption: "Categories",
+      }),
+      img(bal, "screen-vacation.webp", "Vacation Box screen for choosing a budget package, with Starter and Standard tiers.", {
+        caption: "Vacation Box",
+      }),
+      img(bal, "screen-cart.webp", "Cart screen with a free-delivery progress bar, item quantities, savings per item and a delivery or pickup choice before checkout.", {
+        caption: "Cart & checkout",
+      }),
+      img(bal, "screen-home2.webp", "Home screen scrolled down, showing Trending Items and a fresh meat and seafood banner.", {
+        caption: "Home · Trending",
+      }),
+    ],
     caseStudy: {
       introduction: [
-        "UI/UX design for the Baladna Offer Mart mobile application, an offers and shopping app presented as “Fresh Groceries. Simple Shopping.”",
-        "The cover shows two of the screens: a package selection screen with budget tiers, and a profile screen with orders, coupons, address, wallet, transactions, language and settings.",
+        "Baladna Offer Mart brings a neighbourhood supermarket into an app. Shoppers in Qatar see the daily offers from their nearest branch, then choose delivery or pickup and pay by cash or card.",
+        "I designed the experience and built the Android app. The app works in English and Arabic, with a right-to-left layout for Arabic.",
+      ],
+      features: [
+        { title: "Offer Zone", text: "Daily discounts from the selected branch up front, with filters by discount level and coupon codes." },
+        { title: "Categories", text: "Browse dairy, bakery, fresh produce and more, with per-branch stock and prices." },
+        { title: "Vacation Box", text: "Fixed-price bundles: pick a budget tier, then choose the items that go in the box." },
+        { title: "Delivery or pickup", text: "The delivery fee is shown before ordering, and orders can be tracked live on a map." },
+        { title: "Barcode scanner", text: "Scan a product in store to see its price, any offer and stock." },
+        { title: "Order again", text: "Repeat past orders quickly. Guests can browse without an account." },
       ],
     },
     available: [
-      "Cover image (Behance-style cover artwork)",
-      "Behance case study link",
-      "Role and contribution (CV)",
+      "Six final app screens (from baladnaapp.com)",
+      "Cover composed from the app screens",
+      "Feature list and status from the app website",
+      "Role: design and Android development (confirmed by you)",
     ],
     missing: [
-      "Behance case study text (the page blocks automated reading; supply it directly)",
-      "Individual interface screens (only the cover composition was supplied)",
-      "Confirmation that the cover's “Branding” tag is accurate; the CV lists UI/UX design only",
-      "Confirmation that the profile name and email shown on the cover are sample data",
-      ...NARRATIVE_MISSING,
+      "Technologies used to build the app (e.g. Flutter, React Native, Kotlin)",
+      "Whether the APK is publicly downloadable, and a link if so",
+      "Whether you also built the baladnaapp.com website",
+      "Confirmation that product names and prices in the screens are sample data (the app website says they may differ)",
+      ...NARRATIVE_MISSING.filter((m) => !m.startsWith("Project context") && !m.startsWith("Outcome")),
     ],
   },
   {
