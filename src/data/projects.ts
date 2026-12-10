@@ -138,7 +138,7 @@ export const projects: Project[] = [
       "Built and delivered as an Android APK. The app's website, baladnaapp.com, lists App Store and Google Play releases as coming soon.",
     cover: img(
       bal,
-      "baladna-cover-premium.jpg",
+      "baladna-cover-v3.jpg",
       "Three iPhone mockups on a red backdrop showing the Baladna Offer Mart app: the Offers screen, the Home screen and the Vacation Box package picker, with floating cards for daily offers and delivery or pickup.",
       { width: 2880, height: 1800 },
     ),
