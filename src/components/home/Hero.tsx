@@ -4,7 +4,7 @@ import { site } from "@/data/site";
 import { experience } from "@/data/experience";
 import { Container, Button } from "@/components/ui/primitives";
 import { Marquee } from "@/components/ui/Marquee";
-import portrait from "../../../public/images/profile/haris-cutout.webp";
+import portrait from "../../../public/images/profile/haris-cutout.png";
 
 const roles = ["UI/UX Designer", "Full-Stack Developer", "Mobile Apps", "Design → Develop → Deploy"];
 
@@ -12,7 +12,7 @@ const roles = ["UI/UX Designer", "Full-Stack Developer", "Mobile Apps", "Design 
 function RoleBadge() {
   const text = "UI/UX Designer • Full-Stack Developer • ";
   return (
-    <div className="absolute left-3 top-3 size-28 rounded-full bg-bg p-2 shadow-sm sm:-left-6 sm:top-8 sm:size-32 md:-left-10 md:size-36" aria-hidden>
+    <div className="absolute bottom-28 left-3 size-28 rounded-full bg-bg p-2 shadow-sm sm:-left-6 sm:bottom-auto sm:top-[48%] sm:size-32 md:-left-10 md:size-36" aria-hidden>
       <svg viewBox="0 0 100 100" className="size-full animate-[spin_18s_linear_infinite] motion-reduce:animate-none">
         <defs>
           <path id="badge-circle" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0" />
@@ -76,13 +76,13 @@ export function Hero() {
 
           <div className="animate-rise lg:col-span-5" style={{ animationDelay: "0.2s" }}>
             <div className="relative mx-auto max-w-md lg:max-w-none">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-accent">
-                {/* Large faint initials behind the cutout */}
+              <div className="@container relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-accent">
+                {/* Name behind the cutout, sized to the panel's own width (container units). */}
                 <span
-                  className="display pointer-events-none absolute inset-x-0 top-6 select-none text-center text-[clamp(8rem,22vw,16rem)] leading-none text-accent-ink/10"
+                  className="display pointer-events-none absolute inset-x-0 top-[5%] select-none text-center text-[37cqw] leading-[0.8] text-accent-ink/15"
                   aria-hidden
                 >
-                  MH
+                  Haris
                 </span>
                 <Image
                   src={portrait}

@@ -9,7 +9,7 @@ import { Marquee } from "@/components/ui/Marquee";
 import { Process } from "@/components/home/Process";
 import { Experience } from "@/components/home/Experience";
 import { ContactCta } from "@/components/home/ContactCta";
-import portrait from "../../../public/images/profile/haris-cutout.webp";
+import portrait from "../../../public/images/profile/haris-cutout.png";
 
 export const metadata = pageMetadata({
   title: "About",

@@ -1,6 +1,8 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
+import avatar from "../../../public/images/profile/haris-avatar.png";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
@@ -68,8 +70,8 @@ export function Header() {
     >
       <Container className="flex h-18 items-center justify-between gap-4 md:h-20">
         <Link href="/" className="relative z-10 flex items-center gap-3">
-          <span className="display grid size-10 place-items-center rounded-full bg-accent text-lg text-accent-ink" aria-hidden>
-            MH
+          <span className="relative size-11 shrink-0 overflow-hidden rounded-full bg-accent ring-2 ring-bg" aria-hidden>
+            <Image src={avatar} alt="" fill sizes="44px" priority className="object-cover" />
           </span>
           {/* Visible from sm up; still the link's accessible name on mobile. */}
           <span className="sr-only text-sm font-semibold uppercase tracking-[0.14em] sm:not-sr-only">{site.name}</span>
