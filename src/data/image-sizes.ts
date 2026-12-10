@@ -1,6 +1,6 @@
 // Generated from public/images/projects (sips). Regenerate when images change.
 export const imageSizes: Record<string, { width: number; height: number }> = {
-  "/images/projects/baladna/baladna-app-cover.jpg": { width: 2400, height: 1500 },
+  "/images/projects/baladna/baladna-cover-premium.jpg": { width: 2880, height: 1800 },
   "/images/projects/baladna/screen-cart.webp": { width: 782, height: 1598 },
   "/images/projects/baladna/screen-categories.webp": { width: 782, height: 1598 },
   "/images/projects/baladna/screen-home.webp": { width: 782, height: 1598 },
