@@ -9,6 +9,7 @@ import { Marquee } from "@/components/ui/Marquee";
 import { Process } from "@/components/home/Process";
 import { Experience } from "@/components/home/Experience";
 import { ContactCta } from "@/components/home/ContactCta";
+import { JsonLd, profilePageSchema } from "@/lib/jsonld";
 import portrait from "../../../public/images/profile/haris-cutout.png";
 
 export const metadata = pageMetadata({
@@ -28,6 +29,7 @@ const facts = [
 export default function AboutPage() {
   return (
     <>
+      <JsonLd data={profilePageSchema()} />
       <PageHero
         label="About me"
         title={

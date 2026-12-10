@@ -58,7 +58,13 @@ All copy lives in `src/data/` — pages read from it, so you rarely need to touc
 Case-study sections without content are hidden in production. Run `npm run dev` to see
 dashed "Information required" markers for what's still missing.
 
-Images go in `public/images/projects/<slug>/`.
+Images go in `public/images/projects/<slug>/`. Each case study has its own share image
+(`src/app/projects/[slug]/opengraph-image.tsx`), built from a small copy of the cover in
+`assets/og-covers/<slug>.jpg`. Regenerate that copy when a cover changes, e.g.
+`sips -s format jpeg -Z 1100 public/images/projects/<folder>/<cover> --out assets/og-covers/<slug>.jpg`.
+
+Structured data (schema.org JSON-LD for the person, site, profile page and each case study)
+lives in `src/lib/jsonld.tsx`.
 
 ### CV PDF
 

@@ -6,6 +6,7 @@ import "./globals.css";
 import { site } from "@/data/site";
 import { siteUrl } from "@/lib/site-url";
 import { siteNoIndex } from "@/lib/indexing";
+import { JsonLd, personSchema, websiteSchema } from "@/lib/jsonld";
 import { ThemeScript } from "@/components/theme/ThemeScript";
 import { SmoothScroll } from "@/components/providers/SmoothScroll";
 import { Header } from "@/components/layout/Header";
@@ -68,6 +69,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <head>
         <ThemeScript />
+        <JsonLd data={[personSchema(), websiteSchema()]} />
       </head>
       <body>
         <a

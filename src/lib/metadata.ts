@@ -10,10 +10,16 @@ export function pageMetadata({
   title,
   description,
   path,
+  image: useSiteImage = true,
 }: {
   title: string;
   description: string;
   path: string;
+  /**
+   * false: omit `images` entirely so a route-level opengraph-image file is used.
+   * (Even `images: []` or `undefined` would override that file.)
+   */
+  image?: boolean;
 }): Metadata {
   const full = `${title} — ${site.name}`;
   // Restated here because a page-level `openGraph` replaces the inherited one,
@@ -35,13 +41,13 @@ export function pageMetadata({
       title: full,
       description,
       url: path,
-      images: [image],
+      ...(useSiteImage ? { images: [image] } : {}),
     },
     twitter: {
       card: "summary_large_image",
       title: full,
       description,
-      images: [image.url],
+      ...(useSiteImage ? { images: [image.url] } : {}),
     },
   };
 }
