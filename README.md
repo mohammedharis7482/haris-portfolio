@@ -1,7 +1,35 @@
 # Mohammed Haris — Portfolio
 
-Personal portfolio of Mohammed Haris, UI/UX Designer & Frontend Developer.
-Next.js 16 (App Router) · Tailwind CSS 4 · Lenis · Motion · Resend.
+Personal portfolio of Mohammed Haris, UI/UX Designer & Frontend Developer based in Qatar.
+
+**Live site → [haris-portfolio-liart.vercel.app](https://haris-portfolio-liart.vercel.app)**
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/home-dark.jpg">
+  <img src="docs/home-light.jpg" alt="Portfolio home page: large 'Hello, I'm Mohammed Haris' headline beside a portrait on an orange panel.">
+</picture>
+
+<table>
+  <tr>
+    <td width="70%"><img src="docs/case-study.jpg" alt="Baladna Offer Mart case study header with project details."></td>
+    <td width="30%"><img src="docs/mobile.jpg" alt="Home page on a phone."></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Case study</sub></td>
+    <td align="center"><sub>Mobile</sub></td>
+  </tr>
+</table>
+
+## Highlights
+
+- **Editorial design system:** Anton display type with Inter Tight, a single orange accent, and full light/dark themes with no flash on load.
+- **Six case studies,** prerendered from one data file, with phone and dashboard galleries shown at their natural proportions.
+- **Motion with restraint:** CSS entrance animations, scroll reveals that still show content without JavaScript, pausable marquees, Lenis smooth scrolling. All of it respects reduced-motion settings.
+- **Working contact form:** a Next.js Server Action sends through Resend, with spam traps and an email-app fallback.
+- **Print-ready resume page,** generated share images and icons, sitemap, and Vercel Analytics.
+- **Lighthouse (mobile):** Accessibility 100 · Best Practices 100 · SEO 100 · Performance 93–97.
+
+**Stack:** Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · Motion · Lenis · Resend · Vercel
 
 ## Run locally
 
