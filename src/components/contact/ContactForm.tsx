@@ -75,8 +75,8 @@ export function ContactForm() {
         <span className="grid size-14 place-items-center rounded-full bg-accent text-accent-ink">
           <Check className="size-6" aria-hidden />
         </span>
-        <h2 className="display text-[clamp(2.5rem,5vw,4rem)]">Message sent</h2>
-        <p className="max-w-md text-lg text-muted">
+        <h2 className="display text-[clamp(2.125rem,5vw,4rem)]">Message sent</h2>
+        <p className="max-w-md text-base text-muted sm:text-lg">
           Thanks for reaching out. Your message is in my inbox and I&apos;ll reply to the email address you gave.
         </p>
       </div>

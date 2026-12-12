@@ -24,7 +24,7 @@ export function Footer() {
             </p>
             <a
               href={`mailto:${site.email}`}
-              className="block break-all text-2xl font-medium underline decoration-current/30 underline-offset-8 transition-colors hover:text-accent-on-invert sm:text-3xl md:text-4xl"
+              className="block break-all text-xl font-medium underline decoration-current/30 underline-offset-8 transition-colors hover:text-accent-on-invert sm:text-3xl md:text-4xl"
             >
               {site.email}
             </a>

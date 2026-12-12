@@ -54,7 +54,7 @@ export default function ContactPage() {
           <aside aria-label="Contact details" className="lg:col-span-4">
             <div className="lg:sticky lg:top-28">
               <InfoBlock label="Email">
-                <a href={`mailto:${site.email}`} className="block break-all text-xl font-semibold hover:text-accent-fg">
+                <a href={`mailto:${site.email}`} className="block break-all text-lg font-semibold sm:text-xl hover:text-accent-fg">
                   {site.email}
                 </a>
                 <div className="mt-4">
@@ -62,12 +62,12 @@ export default function ContactPage() {
                 </div>
               </InfoBlock>
               <InfoBlock label="Phone">
-                <a href={site.phoneHref} className="text-xl font-semibold hover:text-accent-fg">
+                <a href={site.phoneHref} className="text-lg font-semibold sm:text-xl hover:text-accent-fg">
                   {site.phone}
                 </a>
               </InfoBlock>
               <InfoBlock label="Location">
-                <p className="text-xl font-semibold">Qatar</p>
+                <p className="text-lg font-semibold sm:text-xl">Qatar</p>
                 <p className="mt-1 text-muted">{site.origin}</p>
               </InfoBlock>
               <InfoBlock label="Elsewhere">
@@ -78,7 +78,7 @@ export default function ContactPage() {
                         href={s.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="group inline-flex items-center gap-2 text-xl font-semibold hover:text-accent-fg"
+                        className="group inline-flex items-center gap-2 text-lg font-semibold sm:text-xl hover:text-accent-fg"
                       >
                         {s.label}
                         <ArrowUpRight
@@ -95,7 +95,7 @@ export default function ContactPage() {
 
           <div className="lg:col-span-7 lg:col-start-6">
             <SectionLabel index="01">Send a message</SectionLabel>
-            <h2 id="form-title" className="display mt-5 text-[clamp(2.5rem,5vw,4.5rem)]">
+            <h2 id="form-title" className="display mt-5 text-[clamp(2.125rem,5vw,4.5rem)]">
               Start a conversation
             </h2>
             <Reveal className="mt-12">

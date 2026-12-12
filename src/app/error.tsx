@@ -13,7 +13,7 @@ export default function ErrorPage({ reset }: { error: Error & { digest?: string 
           <br />
           wrong<span className="text-accent-fg">.</span>
         </h1>
-        <p className="mt-8 max-w-md text-lg leading-relaxed text-muted">
+        <p className="mt-8 max-w-md text-base leading-relaxed sm:text-lg text-muted">
           An unexpected error occurred while loading this page. You can try again or go back to the homepage.
         </p>
         <div className="mt-10 flex flex-wrap gap-3">

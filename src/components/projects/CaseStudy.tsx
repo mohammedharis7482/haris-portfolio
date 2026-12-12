@@ -18,7 +18,7 @@ import { MaskText, MaskTextOnLoad } from "@/components/ui/MaskText";
 const showGaps = process.env.NODE_ENV !== "production" || process.env.NEXT_PUBLIC_SHOW_CONTENT_GAPS === "true";
 
 const Paragraphs = ({ items }: { items: readonly string[] }) => (
-  <div className="space-y-6 text-lg leading-relaxed md:text-xl">
+  <div className="space-y-6 text-base leading-relaxed sm:text-lg md:text-xl">
     {items.map((t, i) => (
       <p key={t} className={i > 0 ? "text-muted" : undefined}>
         {t}
@@ -68,7 +68,7 @@ function Features({ items }: { items: { title: string; text: string }[] }) {
       {items.map((f, i) => (
         <li key={f.title} className="bg-bg p-6 md:p-8">
           <span className="text-sm font-semibold tabular-nums text-accent-fg">{String(i + 1).padStart(2, "0")}</span>
-          <h3 className="mt-3 text-xl font-semibold">{f.title}</h3>
+          <h3 className="mt-3 text-lg font-semibold sm:text-xl">{f.title}</h3>
           <p className="mt-2 leading-relaxed text-muted">{f.text}</p>
         </li>
       ))}
@@ -138,7 +138,7 @@ export function CaseStudy({ project, next }: { project: Project; next: Project }
     cs.outcome || deliveryStatus || links.length ? (
       <div className="space-y-8">
         {cs.outcome && <Paragraphs items={cs.outcome} />}
-        {deliveryStatus && <p className="text-lg leading-relaxed md:text-xl">{deliveryStatus}</p>}
+        {deliveryStatus && <p className="text-base leading-relaxed sm:text-lg md:text-xl">{deliveryStatus}</p>}
         {!cs.outcome && showGaps && <Gap>Verified outcomes for this project. None are published until confirmed.</Gap>}
         {links.length > 0 && (
           <div className="flex flex-wrap gap-3">
@@ -169,7 +169,7 @@ export function CaseStudy({ project, next }: { project: Project; next: Project }
       content: (
         <ul className="border-t border-line">
           {contribution.map((c, i) => (
-            <li key={c} className="flex gap-5 border-b border-line py-5 text-lg leading-relaxed">
+            <li key={c} className="flex gap-5 border-b border-line py-5 text-base leading-relaxed sm:text-lg">
               <span className="pt-1 text-sm font-semibold tabular-nums text-accent-fg">{String(i + 1).padStart(2, "0")}</span>
               {c}
             </li>
@@ -206,11 +206,11 @@ export function CaseStudy({ project, next }: { project: Project; next: Project }
             </Link>
             <SectionLabel className="mt-10">{kindLabel[kind]}</SectionLabel>
           </div>
-          <h1 className="display mt-6 max-w-[14ch] text-[clamp(3rem,9vw,8.5rem)] text-balance">
+          <h1 className="display mt-6 max-w-[14ch] text-[clamp(2.5rem,9vw,8.5rem)] text-balance">
             <MaskTextOnLoad delay={0.08}>{title}</MaskTextOnLoad>
           </h1>
           <p
-            className="animate-rise mt-8 max-w-2xl text-lg leading-relaxed text-muted md:text-xl"
+            className="animate-rise mt-8 max-w-2xl text-base leading-relaxed text-muted sm:text-lg md:text-xl"
             style={{ animationDelay: "0.16s" }}
           >
             {description}
@@ -251,7 +251,7 @@ export function CaseStudy({ project, next }: { project: Project; next: Project }
               <div className="lg:col-span-4">
                 <div className="lg:sticky lg:top-28">
                   <SectionLabel index={String(i + 1).padStart(2, "0")} />
-                  <h2 id={`${b.id}-title`} className="display mt-5 text-[clamp(2.25rem,4vw,3.75rem)]">
+                  <h2 id={`${b.id}-title`} className="display mt-5 text-[clamp(1.875rem,4vw,3.75rem)]">
                     <MaskText>{b.title}</MaskText>
                   </h2>
                 </div>
@@ -274,7 +274,7 @@ function NextProject({ project }: { project: Project }) {
         <Container className="grid items-center gap-10 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <SectionLabel>Next project</SectionLabel>
-            <p className="display mt-6 text-[clamp(3rem,8vw,7.5rem)] transition-colors duration-300 group-hover:text-accent-fg">
+            <p className="display mt-6 text-[clamp(2.5rem,8vw,7.5rem)] transition-colors duration-300 group-hover:text-accent-fg">
               {project.title}
             </p>
             <p className="mt-4 inline-flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.12em] text-muted">

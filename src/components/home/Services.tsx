@@ -37,7 +37,7 @@ export function Services() {
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <div className="md:col-span-6">
-                  <h3 className="display text-[clamp(2.25rem,4.5vw,4rem)] transition-[color,transform] duration-500 ease-out-expo group-hover:translate-x-2 group-hover:text-accent-fg">
+                  <h3 className="display text-[clamp(1.875rem,4.5vw,4rem)] transition-[color,transform] duration-500 ease-out-expo group-hover:translate-x-2 group-hover:text-accent-fg">
                     {c.title}
                   </h3>
                   <p className="mt-3 max-w-md text-muted">{blurbs[c.title]}</p>

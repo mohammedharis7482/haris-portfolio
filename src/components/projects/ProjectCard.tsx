@@ -26,7 +26,7 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
       <div className="mt-5 flex items-start gap-4 border-b border-line pb-5">
         <span className="pt-1 text-sm font-semibold tabular-nums text-muted">{String(index + 1).padStart(2, "0")}</span>
         <div className="flex-1">
-          <h3 className="display text-[clamp(1.75rem,3vw,2.6rem)] transition-colors group-hover:text-accent-fg">
+          <h3 className="display text-[clamp(1.5rem,3vw,2.6rem)] transition-colors group-hover:text-accent-fg">
             {project.title}
           </h3>
           <p className="mt-2 text-sm text-muted">

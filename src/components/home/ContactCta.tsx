@@ -17,7 +17,7 @@ export function ContactCta({ showTools = true }: { showTools?: boolean }) {
           separator="/"
           duration={40}
           reverse
-          itemClassName="text-xl font-semibold uppercase tracking-[0.12em] text-muted md:text-2xl"
+          itemClassName="text-lg font-semibold uppercase tracking-[0.12em] text-muted md:text-2xl"
           className="bg-bg"
         />
       </div>

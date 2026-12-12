@@ -78,7 +78,7 @@ export default function AboutPage() {
               My story
             </h2>
             <Reveal>
-              <p className="mt-8 text-[clamp(1.6rem,3vw,2.6rem)] font-medium leading-[1.2] tracking-tight">
+              <p className="mt-8 text-[clamp(1.375rem,3vw,2.6rem)] font-medium leading-[1.2] tracking-tight">
                 My work spans mobile applications, websites and business platforms, with a focus on{" "}
                 <span className="text-muted">
                   usability, visual hierarchy, consistency and thoughtful interaction design.
@@ -86,7 +86,7 @@ export default function AboutPage() {
               </p>
             </Reveal>
             <Reveal delay={0.05}>
-              <p className="mt-8 max-w-2xl text-lg leading-relaxed text-muted">
+              <p className="mt-8 max-w-2xl text-base leading-relaxed sm:text-lg text-muted">
                 I&apos;m also a full-stack developer, so I don&apos;t stop at static designs. I build the frontend in React
                 and Next.js, the backend in Python and Django, and mobile apps with Expo and React Native. Then I take
                 the product through Git workflows to deployment, so the design that gets approved is the product that ships.
@@ -146,7 +146,7 @@ export default function AboutPage() {
           <div className="mt-16 grid gap-4 md:mt-24 md:grid-cols-2 lg:grid-cols-6">
             {toolGroups.map(({ label: group, blurb, items }, i) => (
               <Reveal key={group} delay={(i % 3) * 0.08} className={`rounded-[1.75rem] border border-line bg-bg p-8 md:p-10 ${i < 3 ? "lg:col-span-2" : "lg:col-span-3"} ${i === 4 ? "md:col-span-2 lg:col-span-3" : ""}`}>
-                <h3 className="display text-[clamp(2.25rem,4vw,3.5rem)]">{group}</h3>
+                <h3 className="display text-[clamp(1.875rem,4vw,3.5rem)]">{group}</h3>
                 <p className="mt-3 text-muted">{blurb}</p>
                 <ul className="mt-8 flex flex-wrap gap-2">
                   {items.map((t) => (

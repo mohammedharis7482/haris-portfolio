@@ -32,7 +32,7 @@ export function PageHero({
             style={{ animationDelay: "0.16s" }}
           >
             <div className="md:col-span-5">{aside}</div>
-            <div className="max-w-xl text-lg leading-relaxed text-muted md:col-span-6 md:col-start-7 md:text-xl">
+            <div className="max-w-xl text-base leading-relaxed text-muted sm:text-lg md:col-span-6 md:col-start-7 md:text-xl">
               {children}
             </div>
           </div>

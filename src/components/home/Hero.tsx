@@ -50,7 +50,7 @@ export function Hero() {
 
             <h1 id="hero-title" className="display mt-8">
               {/* Each line slides up from behind a mask on load (CSS only). */}
-              <span className="mask-line text-[clamp(1.75rem,4vw,3.25rem)] text-muted">
+              <span className="mask-line text-[clamp(1.5rem,4vw,3.25rem)] text-muted">
                 <span className="mask-in" style={{ animationDelay: "0.05s" }}>
                   Hello, I&apos;m
                 </span>
@@ -68,7 +68,7 @@ export function Hero() {
             </h1>
 
             <div className="animate-rise" style={{ animationDelay: "0.32s" }}>
-              <p className="mt-8 max-w-xl text-xl font-medium leading-snug md:text-2xl">{site.hero}</p>
+              <p className="mt-8 max-w-xl text-lg font-medium leading-snug sm:text-xl md:text-2xl">{site.hero}</p>
               <p className="mt-4 max-w-xl text-base leading-relaxed text-muted md:text-lg">{site.intro}</p>
               <div className="mt-10 flex flex-wrap gap-3">
                 <Magnetic>

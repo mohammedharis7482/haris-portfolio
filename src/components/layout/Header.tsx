@@ -233,7 +233,7 @@ export function Header() {
                         </span>
                         <span
                           className={cn(
-                            "display text-[clamp(3rem,10vw,7.5rem)] transition-[color,transform] duration-500 ease-out-expo group-hover:translate-x-3 group-hover:text-accent-fg",
+                            "display text-[clamp(2.625rem,10vw,7.5rem)] transition-[color,transform] duration-500 ease-out-expo group-hover:translate-x-3 group-hover:text-accent-fg",
                             isActive(l.href) && "text-accent-fg",
                           )}
                         >

@@ -112,22 +112,22 @@ export default function ResumePage() {
           <div className="space-y-20 lg:col-span-8">
             <section aria-labelledby="profile-title">
               <SectionLabel index="01">Profile</SectionLabel>
-              <h2 id="profile-title" className="display mt-5 text-[clamp(2.5rem,5vw,4.5rem)]">
+              <h2 id="profile-title" className="display mt-5 text-[clamp(2.125rem,5vw,4.5rem)]">
                 Professional profile
               </h2>
-              <p className="mt-8 text-lg leading-relaxed md:text-xl">{profileSummary}</p>
+              <p className="mt-8 text-base leading-relaxed sm:text-lg md:text-xl">{profileSummary}</p>
             </section>
 
             <section aria-labelledby="experience-title">
               <SectionLabel index="02">Experience</SectionLabel>
-              <h2 id="experience-title" className="display mt-5 text-[clamp(2.5rem,5vw,4.5rem)]">
+              <h2 id="experience-title" className="display mt-5 text-[clamp(2.125rem,5vw,4.5rem)]">
                 Professional experience
               </h2>
               <ol className="mt-10 border-t border-line">
                 {experience.map((job) => (
                   <Reveal as="li" key={job.company} className="break-inside-avoid border-b border-line py-10">
                     <div className="flex flex-col gap-2 md:flex-row md:items-baseline md:justify-between md:gap-6">
-                      <h3 className="display text-[clamp(1.9rem,3.2vw,2.75rem)]">{job.company}</h3>
+                      <h3 className="display text-[clamp(1.625rem,3.2vw,2.75rem)]">{job.company}</h3>
                       <p className="text-sm font-semibold uppercase tracking-[0.1em] text-muted tabular-nums">
                         {job.period}
                       </p>

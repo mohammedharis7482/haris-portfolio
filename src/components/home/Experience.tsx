@@ -26,7 +26,7 @@ export function Experience({ index = "05" }: { index?: string }) {
                 <p className="text-sm font-semibold tabular-nums uppercase tracking-[0.1em] text-muted md:col-span-3">
                   {job.period}
                 </p>
-                <h3 className="display text-[clamp(2rem,3.6vw,3.25rem)] md:col-span-4">{job.company}</h3>
+                <h3 className="display text-[clamp(1.75rem,3.6vw,3.25rem)] md:col-span-4">{job.company}</h3>
                 <div className="md:col-span-5 md:text-right">
                   <p className="text-lg font-semibold">{job.role}</p>
                   {job.meta && <p className="text-sm text-muted">{job.meta}</p>}

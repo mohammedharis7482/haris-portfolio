@@ -37,7 +37,7 @@ export function IdeaToLaunch() {
               </>
             </MaskText>
           </h2>
-          <p className="max-w-md text-lg leading-relaxed opacity-70">
+          <p className="max-w-md text-base leading-relaxed opacity-70 sm:text-lg">
             I don&apos;t hand off and hope. I design the product, build it end to end and ship it, so what gets approved
             is what goes live.
           </p>
@@ -52,13 +52,13 @@ export function IdeaToLaunch() {
               className="relative flex flex-col gap-8 rounded-[1.75rem] border border-current/15 p-7 md:p-9"
             >
               <div className="flex items-center justify-between">
-                <span className="display text-6xl text-accent-on-invert">{String(i + 1).padStart(2, "0")}</span>
+                <span className="display text-5xl text-accent-on-invert sm:text-6xl">{String(i + 1).padStart(2, "0")}</span>
                 {i < stages.length - 1 && (
                   <ArrowRight className="hidden size-6 opacity-40 lg:block" aria-hidden />
                 )}
               </div>
               <div>
-                <h3 className="display text-[clamp(2.25rem,4vw,3.5rem)]">{s.title}</h3>
+                <h3 className="display text-[clamp(1.875rem,4vw,3.5rem)]">{s.title}</h3>
                 <p className="mt-3 leading-relaxed opacity-70">{s.text}</p>
               </div>
               <ul className="mt-auto flex flex-wrap gap-2">

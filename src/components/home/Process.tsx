@@ -22,11 +22,11 @@ export function Process({ index = "04" }: { index?: string }) {
           {approach.map((step, i) => (
             <Reveal as="li" key={step.title} delay={i * 0.07}>
               <div className="group flex h-full flex-row items-start gap-5 rounded-[1.5rem] border border-line p-5 sm:flex-col sm:justify-between sm:gap-16 sm:rounded-[1.75rem] sm:p-6 transition-colors duration-500 hover:border-accent hover:bg-accent hover:text-accent-ink">
-                <span className="display w-12 shrink-0 text-4xl text-accent-fg sm:w-auto sm:text-6xl transition-colors duration-500 group-hover:text-accent-ink">
+                <span className="display w-12 shrink-0 text-3xl text-accent-fg sm:w-auto sm:text-6xl transition-colors duration-500 group-hover:text-accent-ink">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <div>
-                  <h3 className="text-xl font-semibold leading-tight">{step.title}</h3>
+                  <h3 className="text-lg font-semibold leading-tight sm:text-xl">{step.title}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-muted transition-colors duration-500 group-hover:text-accent-ink/75">
                     {step.text}
                   </p>

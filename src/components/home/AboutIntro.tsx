@@ -22,7 +22,7 @@ export function AboutIntro() {
             <h2 id="about-title" className="sr-only">
               About me
             </h2>
-            <p className="text-[clamp(1.6rem,3.4vw,3rem)] font-medium leading-[1.15] tracking-tight">
+            <p className="text-[clamp(1.375rem,3.4vw,3rem)] font-medium leading-[1.15] tracking-tight">
               I&apos;m a UI/UX Designer and Full-Stack Developer based in Qatar. I design{" "}
               <span className="text-muted">clear, usable and thoughtful</span> digital products, then build them, from
               frontend and backend to mobile apps,{" "}
@@ -45,7 +45,7 @@ export function AboutIntro() {
             {stats.map((s, i) => (
               <Reveal key={s.label} delay={i * 0.08} className="bg-bg p-4 sm:p-6 md:p-8">
                 <dt className="text-xs leading-snug text-muted sm:text-sm">{s.label}</dt>
-                <dd className="display mt-3 text-[clamp(2.25rem,6vw,5rem)] sm:mt-4">{s.value}</dd>
+                <dd className="display mt-3 text-[clamp(1.875rem,6vw,5rem)] sm:mt-4">{s.value}</dd>
               </Reveal>
             ))}
           </dl>

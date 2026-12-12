@@ -15,7 +15,7 @@ export default function NotFound() {
           4<span className="text-accent-fg">0</span>4
         </h1>
         <div className="mt-10 grid gap-8 md:grid-cols-12 md:items-end">
-          <p className="max-w-md text-lg leading-relaxed text-muted md:col-span-6 md:text-xl">
+          <p className="max-w-md text-base leading-relaxed text-muted sm:text-lg md:col-span-6 md:text-xl">
             This page doesn&apos;t exist or has moved. Try the homepage, or have a look at the projects.
           </p>
           <div className="flex flex-wrap gap-3 md:col-span-6 md:justify-end">

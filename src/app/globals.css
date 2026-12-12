@@ -106,18 +106,29 @@ html.lenis body {
 }
 
 /* Fluid display sizes */
+/* Phones get slightly smaller minimums for readability; from sm up the
+   sizes are unchanged. */
 @utility text-mega {
-  font-size: clamp(4rem, 17vw, 17rem);
+  font-size: clamp(3.25rem, 15vw, 17rem);
+  @media (width >= 40rem) {
+    font-size: clamp(4rem, 17vw, 17rem);
+  }
 }
 @utility text-hero {
   /* Full-width column below lg, 7/12 column above. */
-  font-size: min(19vw, 8.5rem);
+  font-size: 16vw;
+  @media (width >= 40rem) {
+    font-size: min(19vw, 8.5rem);
+  }
   @media (width >= 64rem) {
     font-size: clamp(3rem, 9vw, 8.5rem);
   }
 }
 @utility text-section {
-  font-size: clamp(2.75rem, 7vw, 6.5rem);
+  font-size: clamp(2.25rem, 7vw, 6.5rem);
+  @media (width >= 40rem) {
+    font-size: clamp(2.75rem, 7vw, 6.5rem);
+  }
 }
 
 /* ---------- Entrance (CSS-only, so above-the-fold content paints before JS) ---------- */

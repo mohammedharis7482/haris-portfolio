@@ -65,7 +65,7 @@ export function ProjectList({ projects }: { projects: Project[] }) {
                       {kindLabel[p.kind]}
                     </span>
                   </div>
-                  <h2 className="display text-[clamp(2.5rem,5vw,4.75rem)] transition-colors duration-300 group-hover:text-accent-fg">
+                  <h2 className="display text-[clamp(2.125rem,5vw,4.75rem)] transition-colors duration-300 group-hover:text-accent-fg">
                     {p.title}
                   </h2>
                   <p className="text-sm font-semibold uppercase tracking-[0.1em]">
