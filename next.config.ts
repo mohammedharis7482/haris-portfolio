@@ -17,16 +17,15 @@ const nextConfig: NextConfig = {
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
-  // The first, temporary production address forwards to the public one.
+  // Older production addresses forward to the public one (also set as
+  // domain redirects in Vercel; this is a fallback).
   async redirects() {
-    return [
-      {
-        source: "/:path*",
-        has: [{ type: "host", value: "haris-portfolio-liart.vercel.app" }],
-        destination: "https://mohammedharis.vercel.app/:path*",
-        permanent: true,
-      },
-    ];
+    return ["haris-portfolio-liart.vercel.app", "mohammedharis.vercel.app"].map((host) => ({
+      source: "/:path*",
+      has: [{ type: "host" as const, value: host }],
+      destination: "https://mohammed-haris-portfolio-two.vercel.app/:path*",
+      permanent: true,
+    }));
   },
   turbopack: {
     rules: {
